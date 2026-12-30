@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FG-Grid – Column Pinning</title>
+  <script src="/fg-grid/dist/fg-grid.min.js?_dc=2.0.5"></script>
+  <link href="/fg-grid/styles/fg-grid.css?_dc=2.0.5" rel="stylesheet">
+
+  <style>
+    :root, body {
+      height: 100%; width: 100%; margin: 0; box-sizing: border-box;
+      font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #39485d; font-size: 14px;
+    }
+    body { padding: 16px; overflow: hidden; }
+    .sample {
+      height: 100%; max-width: 1280px; margin: 0 auto;
+      display: flex; flex-direction: column; min-width: 0; gap: 12px;
+    }
+    h1 { font-size: 20px; font-weight: 600; margin: 0 0 5px; }
+    .description { color: #77818d; margin: 0; line-height: 1.5; font-size: 13px; }
+    .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .toolbar select, .toolbar button {
+      font: inherit; color: #3b4859; background: #f5f7f7;
+      border: 1px solid #c8d0d5; border-radius: 4px; padding: 6px 10px;
+      cursor: pointer;
+    }
+    .column-select {
+      position: relative; display: inline-flex; align-items: center;
+      flex: 0 0 auto;
+    }
+    .column-select select {
+      appearance: none; -webkit-appearance: none;
+      height: 32px; width: 146px; box-sizing: border-box;
+      padding: 0 30px 0 10px;
+      color: #344054; background: #fff;
+      border: 1px solid #d0d5dd; border-radius: 6px;
+      font-size: 13px; font-weight: 500;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, .05);
+      transition: border-color .15s, box-shadow .15s, background-color .15s;
+      outline: none;
+    }
+    .column-select select:hover {
+      background-color: #f9fafb; border-color: #98a2b3;
+    }
+    .column-select select:focus-visible {
+      border-color: #8da3bc;
+      box-shadow: 0 0 0 3px rgba(119, 147, 177, .2);
+    }
+    .column-select::after {
+      content: '';
+      position: absolute; right: 12px; top: 50%;
+      width: 7px; height: 7px; box-sizing: border-box;
+      border-right: 1.6px solid #667085; border-bottom: 1.6px solid #667085;
+      transform: translateY(-70%) rotate(45deg);
+      pointer-events: none;
+    }
+    .toolbar button:hover { background: #e8edf1; }
+    .toolbar button.active { background: #dce8f4; border-color: #9eb4cd; }
+    .toolbar label { font-size: 13px; }
+    .toolbar .hint { margin-left: auto; font-size: 12px; color: #77818d; }
+    #container { flex: 1 1 0; width: 100%; min-height: 0; min-width: 0; }
+    /* Preserve the native order-column background in FG-Grid 2.0.5. */
+    #container .fg-cell-order:not(.fg-cell-selected):not(.fg-cell-active) {
+      background-color: var(--grid-cell-order-bg) !important;
+    }
+    .status { display: inline-flex; align-items: center; gap: 6px; line-height: 20px;
+      padding: 0 7px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+    .status-delivered { color: #347259; background: #e8f4ec; }
+    .status-transit { color: #40688c; background: #e8f0fa; }
+    .status-pending { color: #8d6a25; background: #fff3d8; }
+    .status-delayed { color: #a55050; background: #fae9e9; }
+    .profit-positive { color: #397c58; }
+    .profit-negative { color: #ad4b4b; }
+    .summary-cell { font-weight: 600; }
+    @media (max-width: 620px) { body { padding: 10px; } .toolbar .hint { margin-left: 0; } }
+  </style>
+  <script>
+
+    function generateData(total) {
+      const customers = ['Northstar Retail', 'Harbor & Co.', 'Atlas Supply', 'Summit Stores',
+        'Greenline Market', 'Aster Group', 'Meridian Trade', 'Cedar Home', 'Nova Retail',
+        'Bayside Distribution', 'Oak & Ivy', 'Pacific Goods'];
+      const products = [
+        ['Office chair', 168, 'Furniture'], ['Standing desk', 315, 'Furniture'],
+        ['LED monitor', 228, 'Electronics'], ['Wireless keyboard', 48, 'Electronics'],
+        ['Storage cabinet', 192, 'Furniture'], ['Desk lamp', 37, 'Accessories'],
+        ['USB-C docking station', 124, 'Electronics'], ['Ergonomic mat', 45, 'Accessories'],
+        ['Bookshelf', 139, 'Furniture'], ['Laptop stand', 55, 'Accessories']
+      ];
+      const routes = [
+        ['Hamburg', 'Berlin', 'DHL'], ['Rotterdam', 'Amsterdam', 'DPD'],
+        ['Paris', 'Lyon', 'UPS'], ['Stockholm', 'Gothenburg', 'DB Schenker'],
+        ['Milan', 'Rome', 'DHL'], ['Munich', 'Frankfurt', 'FedEx']
+      ];
+      const statuses = ['Delivered', 'Delivered', 'In transit', 'Delivered', 'Pending', 'Delayed'];
+      return Array.from({ length: total }, (_, i) => {
+        const product = products[(i * 3 + Math.floor(i / 7)) % products.length];
+        const route = routes[(i + Math.floor(i / 4)) % routes.length];
+        const units = 2 + (i * 13 + 19) % 46;
+        const freight = 24 + (i * 17) % 165;
+        const date = new Date(Date.UTC(2026, 8, 1 + Math.floor(i / 4)));
+        const eta = new Date(date.getTime() + (2 + i % 5) * 86400000);
+        const iso = value => value.toISOString().slice(0, 10);
+        return {
+          orderId: 'SO-' + (10481 + i),
+          customer: customers[(i * 7 + Math.floor(i / 5)) % customers.length],
+          product: product[0], category: product[2], units, unitPrice: product[1],
+          origin: route[0], destination: route[1], carrier: route[2],
+          orderDate: iso(date), deliveryDate: iso(eta), freight,
+          status: statuses[(i * 5 + Math.floor(i / 3)) % statuses.length],
+          total: units * product[1] + freight
+        };
+      });
+    }
+
+    const statusClasses = {
+      Delivered: 'delivered', 'In transit': 'transit', Pending: 'pending', Delayed: 'delayed'
+    };
+
+    const columns = [
+      { type: 'order', width: 52, pinned: 'left' },
+      { index: 'orderId', title: 'Order ID', width: 110, pinned: 'left' },
+      { index: 'customer', title: 'Customer', width: 175, pinned: 'left' },
+      { index: 'product', width: 180 },
+      { index: 'category', width: 120 },
+      { index: 'units', type: 'number', width: 85 },
+      { index: 'unitPrice', title: 'Unit Price', type: 'currency', width: 112 },
+      { index: 'origin', title: 'Ship From', width: 130 },
+      { index: 'destination', title: 'Ship To', width: 135 },
+      { index: 'carrier', width: 125 },
+      { index: 'orderDate', title: 'Order Date', width: 115 },
+      { index: 'deliveryDate', title: 'Delivery Date', width: 120 },
+      { index: 'freight', type: 'currency', width: 105 },
+      { index: 'status', width: 115, pinned: 'right', render({ value }) {
+          return '<span class="status status-' + statusClasses[value] + '">' + value + '</span>';
+        }
+      },
+      { index: 'total', title: 'Total', type: 'currency', width: 125, pinned: 'right',
+        cellCls: 'summary-cell' }
+    ];
+
+    columns.forEach(column => {
+      if (column.type !== 'order') {
+        column.filter = { list: true, defaultFilter: 'list' };
+      }
+    });
+
+    let grid;
+    function pinSelected(side) {
+      const index = document.getElementById('pin-column').value;
+      if (side) grid.pinColumn(index, side);
+      else grid.unpinColumn(index);
+      updatePinButtons();
+    }
+    function updatePinButtons() {
+      const column = grid.getColumn(document.getElementById('pin-column').value);
+      const side = column.pinned || '';
+      document.querySelectorAll('[data-side]').forEach(button => {
+        const active = button.dataset.side === side;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      grid = new Grid({
+        renderTo: '#container',
+        data: generateData(180),
+        rowHeight: 32,
+        filterBar: true,
+        columnLines: true,
+        defaults: { type: 'string', sortable: true, resizable: true, draggable: true },
+        columns
+      });
+      document.getElementById('pin-column').addEventListener('change', updatePinButtons);
+      document.querySelectorAll('[data-side]').forEach(button => {
+        button.addEventListener('click', () => pinSelected(button.dataset.side));
+      });
+      updatePinButtons();
+      // Keep button state current when columns are pinned from the grid menu.
+      let side;
+      function syncPinState() {
+        const pinned = grid.getColumn(document.getElementById('pin-column').value).pinned || '';
+        if (pinned !== side) {
+          side = pinned;
+          updatePinButtons();
+        }
+      }
+      setInterval(syncPinState, 300);
+    });
+
+  </script>
+</head>
+<body>
+  <main class="sample">
+
+    <div>
+      <h1>Column Pinning</h1>
+      <p class="description">Sales orders. Scroll horizontally to explore the shipment details while keeping the order, customer and totals in view.</p>
+    </div>
+    <div class="toolbar">
+      <label for="pin-column">Column</label>
+      <span class="column-select">
+        <select id="pin-column">
+        <option value="product">Product</option>
+        <option value="category">Category</option>
+        <option value="destination">Ship To</option>
+        <option value="carrier">Carrier</option>
+        <option value="customer">Customer</option>
+        <option value="status">Status</option>
+        <option value="total">Total</option>
+        </select>
+      </span>
+      <button data-side="left">Pin Left</button>
+      <button data-side="">Unpin</button>
+      <button data-side="right">Pin Right</button>
+      <span class="hint">180 orders · Scroll, drag, resize or use the column menu</span>
+    </div>
+
+    <div id="container"></div>
+  </main>
+</body>
+</html>

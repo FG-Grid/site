@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FG-Grid – Column Grouping</title>
+  <script src="/fg-grid/dist/fg-grid.min.js?_dc=2.0.5"></script>
+  <link href="/fg-grid/styles/fg-grid.css?_dc=2.0.5" rel="stylesheet">
+
+  <style>
+    :root, body {
+      height: 100%; width: 100%; margin: 0; box-sizing: border-box;
+      font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #39485d; font-size: 14px;
+    }
+    body { padding: 16px; overflow: hidden; }
+    .sample {
+      height: 100%; max-width: 1280px; margin: 0 auto;
+      display: flex; flex-direction: column; min-width: 0; gap: 12px;
+    }
+    h1 { font-size: 20px; font-weight: 600; margin: 0 0 5px; }
+    .description { color: #77818d; margin: 0; line-height: 1.5; font-size: 13px; }
+    .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .toolbar select, .toolbar button {
+      font: inherit; color: #3b4859; background: #f5f7f7;
+      border: 1px solid #c8d0d5; border-radius: 4px; padding: 6px 10px;
+      cursor: pointer;
+    }
+    .toolbar button:hover { background: #e8edf1; }
+    .toolbar button.active { background: #dce8f4; border-color: #9eb4cd; }
+    .toolbar label { font-size: 13px; }
+    .toolbar .hint { margin-left: auto; font-size: 12px; color: #77818d; }
+    #container { flex: 1 1 0; width: 100%; min-height: 0; min-width: 0; }
+    .status { display: inline-flex; align-items: center; gap: 6px; line-height: 20px;
+      padding: 0 7px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+    .status-delivered { color: #347259; background: #e8f4ec; }
+    .status-transit { color: #40688c; background: #e8f0fa; }
+    .status-pending { color: #8d6a25; background: #fff3d8; }
+    .status-delayed { color: #a55050; background: #fae9e9; }
+    .profit-positive { color: #397c58; }
+    .profit-negative { color: #ad4b4b; }
+    .summary-cell { font-weight: 600; }
+    @media (max-width: 620px) { body { padding: 10px; } .toolbar .hint { margin-left: 0; } }
+  </style>
+  <script>
+
+    function generateData(total) {
+      const teams = [
+        ['North America', 'New York', 'Olivia Martin'], ['North America', 'Toronto', 'Noah Wilson'],
+        ['Europe', 'Berlin', 'Emma Fischer'], ['Europe', 'Paris', 'Louis Bernard'],
+        ['Europe', 'Amsterdam', 'Sophie de Vries'], ['Asia Pacific', 'Singapore', 'Avery Tan'],
+        ['Asia Pacific', 'Tokyo', 'Hana Sato'], ['Asia Pacific', 'Sydney', 'James Lee']
+      ];
+      const channels = ['Direct', 'Retail', 'Online', 'Partners'];
+      const categories = ['Electronics', 'Furniture', 'Accessories', 'Office Supplies'];
+      const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun'];
+      return Array.from({ length: total }, (_, i) => {
+        const team = teams[i % teams.length];
+        const base = 12500 + ((i * 997 + 2500) % 33000);
+        const item = {
+          region: team[0], office: team[1], manager: team[2],
+          channel: channels[(i + Math.floor(i / 8)) % channels.length],
+          category: categories[(i * 3 + Math.floor(i / 12)) % categories.length]
+        };
+        let sales = 0;
+        months.forEach((month, monthIndex) => {
+          item[month] = Math.round(base * (0.82 + monthIndex * 0.045) + ((i * 71 + monthIndex * 331) % 6000));
+          sales += item[month];
+        });
+        item.sales = sales;
+        item.target = Math.round(base * 6 * (0.88 + (i % 7) * 0.035));
+        item.variance = sales - item.target;
+        return item;
+      });
+    }
+
+    const columns = [
+      { type: 'order', width: 50 },
+      {
+        title: 'Sales Team', headerAlign: 'center',
+        children: [
+          { index: 'region', width: 140 },
+          { index: 'office', width: 120 },
+          { index: 'manager', width: 160 },
+          { index: 'channel', width: 100 },
+          { index: 'category', width: 135 }
+        ]
+      },
+      {
+        title: '2026 Sales Revenue', headerAlign: 'center',
+        children: [
+          {
+            title: 'Q1', headerAlign: 'center',
+            children: [
+              { index: 'jan', title: 'Jan', type: 'currency', width: 104 },
+              { index: 'feb', title: 'Feb', type: 'currency', width: 104 },
+              { index: 'mar', title: 'Mar', type: 'currency', width: 104 }
+            ]
+          },
+          {
+            title: 'Q2', headerAlign: 'center',
+            children: [
+              { index: 'apr', title: 'Apr', type: 'currency', width: 104 },
+              { index: 'may', title: 'May', type: 'currency', width: 104 },
+              { index: 'jun', title: 'Jun', type: 'currency', width: 104 }
+            ]
+          }
+        ]
+      },
+      {
+        title: 'H1 Performance', headerAlign: 'center',
+        children: [
+          { index: 'sales', title: 'Total Sales', type: 'currency', width: 125, cellCls: 'summary-cell' },
+          { index: 'target', title: 'Target', type: 'currency', width: 112 },
+          { index: 'variance', title: 'Variance', type: 'currency', width: 114,
+            cellClsRules: {
+              'profit-positive': ({ value }) => value > 0,
+              'profit-negative': ({ value }) => value < 0
+            }
+          }
+        ]
+      }
+    ];
+
+    function setListFilters(columns) {
+      columns.forEach(column => {
+        if (column.children) {
+          setListFilters(column.children);
+        } else if (column.type !== 'order') {
+          column.filter = { list: true, defaultFilter: 'list' };
+        }
+      });
+    }
+
+    setListFilters(columns);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.grid = new Grid({
+        renderTo: '#container',
+        data: generateData(96),
+        rowHeight: 30,
+        filterBar: true,
+        columnLines: true,
+        defaults: {
+          type: 'string', sortable: true, resizable: true, draggable: true,
+          minDecimal: 0, maxDecimal: 0
+        },
+        columns
+      });
+    });
+
+  </script>
+</head>
+<body>
+  <main class="sample">
+
+    <div>
+      <h1>Column Grouping</h1>
+      <p class="description">Sales performance by team, month and quarter. Nested column groups keep the monthly results and half-year totals organized.</p>
+    </div>
+    <div class="toolbar">
+      <span class="hint" style="margin-left:0">96 records · Three header levels · Resize, drag, sort or filter columns</span>
+    </div>
+
+    <div id="container"></div>
+  </main>
+</body>
+</html>

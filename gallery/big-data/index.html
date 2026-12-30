@@ -158,6 +158,22 @@
           minListWidth: 190
         },
         filterBar: true,
+        rowGroupColumn: {
+          title: 'Group',
+          width: 200,
+          checkboxSelection: true,
+          headerCheckboxSelection: true,
+          editable: false,
+          render(params){
+            const {
+              item
+            } = params;
+
+            if(!item.$isGroupRow){
+              return `${item.brand} ${item.model}`
+            }
+          }
+        },
         columns: [{
           type: 'order',
           width: 70

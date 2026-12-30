@@ -679,6 +679,8 @@
   line-height: 27px;
   padding-left: 5px;
   color: #616161;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
 .fg-header {
@@ -843,6 +845,12 @@
 
 :not(.fg-editing) .fg-cell-active-row {
   z-index: 100000 !important;
+}
+
+.fg-show-active-row {
+  .fg-cell-active-row {
+    background-color: var(--grid-cell-active-bg) !important;
+  }
 }
 
 .fg-cell-selected {
@@ -1067,6 +1075,59 @@
   position: absolute;
   right: 0;
   bottom: 0;
+}
+
+.fg-loading {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: rgba(77, 77, 77, 0.1);
+  z-index: 100;
+}
+
+@keyframes fg-animation-loading {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(360deg) scale(0.9);
+  }
+  100% {
+    transform: rotate(720deg) scale(1);
+  }
+}
+
+.fg-loading-inside {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background-color: rgb(250, 250, 250);
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  padding: 8px 10px;
+
+  color: rgb(102, 102, 102);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  svg {
+    display: block;
+    width: 16.2px;
+    height: 16.2px;
+    animation-name: fg-animation-loading;
+    animation-duration: 2700ms;
+    animation-timing-function: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    animation-iteration-count: infinite;
+    path {
+      fill: #888888;
+    }
+  }
 }
 
 .fg-filter-indicator-container {
@@ -1416,4 +1477,26 @@
   &:hover {
     background: var(--button-bg-sign-hover-bg);
   }
+
+  div {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
+
+/* Arbitrarily deep column header groups use the same coordinate space as leaf headers. */
+.fg-nested-header-groups {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.fg-nested-header-groups > .fg-header-cell {
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.fg-nested-header-groups > .fg-header-cell > .fg-header-cell-resize {
+  right: 0;
 }

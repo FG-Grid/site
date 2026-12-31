@@ -4,13 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FG-Grid - Side Bar</title>
-  <script src="/fg-grid/dist/fg-grid.js?_dc=2"></script>
-  <link href="/fg-grid/styles/fg-grid.css?_dc=2" rel="stylesheet">
-
+  <link href="https://cdn.jsdelivr.net/npm/fg-grid@2.1.0/styles/fg-grid.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fg-grid@2.1.0/dist/fg-grid.js"></script>
   <style>
     #container {
       max-width: 1100px;
-      height: 480px;
+      height: max(700px, calc(100vh - 40px));
       margin: 20px auto;
     }
   </style>
@@ -18,26 +17,62 @@
 <body>
   <div id="container"></div>
   <script>
-    const data = [
-      { brand: 'Toyota', model: 'Camry', category: 'Sedan', year: 2022, price: 25000, country: 'Japan' },
-      { brand: 'BMW', model: 'X3', category: 'SUV', year: 2023, price: 46500, country: 'Germany' },
-      { brand: 'Mazda', model: 'CX-5', category: 'SUV', year: 2021, price: 28500, country: 'Japan' },
-      { brand: 'Hyundai', model: 'Tucson', category: 'SUV', year: 2024, price: 34000, country: 'South Korea' },
-      { brand: 'Toyota', model: 'Corolla', category: 'Sedan', year: 2023, price: 23000, country: 'Japan' },
-      { brand: 'BMW', model: '320i', category: 'Sedan', year: 2022, price: 36500, country: 'Germany' },
-      { brand: 'Kia', model: 'Sportage', category: 'SUV', year: 2023, price: 32500, country: 'South Korea' },
-      { brand: 'Mazda', model: 'Mazda3', category: 'Hatchback', year: 2024, price: 25500, country: 'Japan' },
-      { brand: 'Toyota', model: 'RAV4', category: 'SUV', year: 2024, price: 35000, country: 'Japan' },
-      { brand: 'Volkswagen', model: 'Golf', category: 'Hatchback', year: 2022, price: 24000, country: 'Germany' },
-      { brand: 'Hyundai', model: 'Elantra', category: 'Sedan', year: 2023, price: 22000, country: 'South Korea' },
-      { brand: 'BMW', model: 'X5', category: 'SUV', year: 2024, price: 62000, country: 'Germany' },
-      { brand: 'Kia', model: 'Sorento', category: 'SUV', year: 2022, price: 38500, country: 'South Korea' },
-      { brand: 'Mazda', model: 'CX-30', category: 'SUV', year: 2023, price: 27000, country: 'Japan' },
-      { brand: 'Volkswagen', model: 'Tiguan', category: 'SUV', year: 2024, price: 33000, country: 'Germany' },
-      { brand: 'Toyota', model: 'Camry', category: 'Sedan', year: 2024, price: 29500, country: 'Japan' },
-      { brand: 'Hyundai', model: 'Santa Fe', category: 'SUV', year: 2022, price: 31500, country: 'South Korea' },
-      { brand: 'Kia', model: 'K5', category: 'Sedan', year: 2024, price: 27500, country: 'South Korea' }
+    const models = [
+      ['Toyota', 'Camry', 'Sedan', 'Japan', 29500],
+      ['Toyota', 'Corolla', 'Sedan', 'Japan', 24000],
+      ['Toyota', 'RAV4', 'SUV', 'Japan', 35500],
+      ['Toyota', 'Highlander', 'SUV', 'Japan', 44500],
+      ['BMW', '320i', 'Sedan', 'Germany', 42000],
+      ['BMW', 'X3', 'SUV', 'Germany', 49000],
+      ['BMW', 'X5', 'SUV', 'Germany', 69000],
+      ['Mazda', 'Mazda3', 'Hatchback', 'Japan', 26000],
+      ['Mazda', 'CX-30', 'SUV', 'Japan', 28000],
+      ['Mazda', 'CX-5', 'SUV', 'Japan', 33000],
+      ['Hyundai', 'Elantra', 'Sedan', 'South Korea', 24500],
+      ['Hyundai', 'Tucson', 'SUV', 'South Korea', 34000],
+      ['Hyundai', 'Santa Fe', 'SUV', 'South Korea', 40000],
+      ['Kia', 'K5', 'Sedan', 'South Korea', 28500],
+      ['Kia', 'Sportage', 'SUV', 'South Korea', 33000],
+      ['Kia', 'Sorento', 'SUV', 'South Korea', 39500],
+      ['Volkswagen', 'Golf', 'Hatchback', 'Germany', 28000],
+      ['Volkswagen', 'Passat', 'Sedan', 'Germany', 33500],
+      ['Volkswagen', 'Tiguan', 'SUV', 'Germany', 35000],
+      ['Honda', 'Civic', 'Sedan', 'Japan', 28500],
+      ['Honda', 'Accord', 'Sedan', 'Japan', 33500],
+      ['Honda', 'CR-V', 'SUV', 'Japan', 36500],
+      ['Ford', 'Focus', 'Hatchback', 'USA', 25000],
+      ['Ford', 'Escape', 'SUV', 'USA', 33000],
+      ['Ford', 'Explorer', 'SUV', 'USA', 46000],
+      ['Volvo', 'XC40', 'SUV', 'Sweden', 43000],
+      ['Volvo', 'XC60', 'SUV', 'Sweden', 53000],
+      ['Volvo', 'V60', 'Wagon', 'Sweden', 47000],
+      ['Skoda', 'Octavia', 'Liftback', 'Czech Republic', 28000],
+      ['Skoda', 'Kodiaq', 'SUV', 'Czech Republic', 39000]
     ];
+
+    let seed = 42;
+
+    const random = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+
+    const data = Array.from({ length: 1000 }, () => {
+      const [brand, model, category, country, basePrice] =
+        models[Math.floor(random() * models.length)];
+      const year = 2018 + Math.floor(random() * 8);
+      const price = Math.round(basePrice * (1 - (2025 - year) * 0.045) *
+        (0.9 + random() * 0.2) / 100) * 100;
+
+      return {
+        brand,
+        model,
+        category,
+        year,
+        price,
+        country
+      };
+    });
 
     const grid = new Grid({
       renderTo: 'container',

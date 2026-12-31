@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FG-Grid - Side Bar</title>
+  <script src="/fg-grid/dist/fg-grid.js?_dc=2"></script>
+  <link href="/fg-grid/styles/fg-grid.css?_dc=2" rel="stylesheet">
+
+  <style>
+    #container {
+      max-width: 1100px;
+      height: 480px;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="container"></div>
+  <script>
+    const data = [
+      { brand: 'Toyota', model: 'Camry', category: 'Sedan', year: 2022, price: 25000, country: 'Japan' },
+      { brand: 'BMW', model: 'X3', category: 'SUV', year: 2023, price: 46500, country: 'Germany' },
+      { brand: 'Mazda', model: 'CX-5', category: 'SUV', year: 2021, price: 28500, country: 'Japan' },
+      { brand: 'Hyundai', model: 'Tucson', category: 'SUV', year: 2024, price: 34000, country: 'South Korea' },
+      { brand: 'Toyota', model: 'Corolla', category: 'Sedan', year: 2023, price: 23000, country: 'Japan' },
+      { brand: 'BMW', model: '320i', category: 'Sedan', year: 2022, price: 36500, country: 'Germany' },
+      { brand: 'Kia', model: 'Sportage', category: 'SUV', year: 2023, price: 32500, country: 'South Korea' },
+      { brand: 'Mazda', model: 'Mazda3', category: 'Hatchback', year: 2024, price: 25500, country: 'Japan' },
+      { brand: 'Toyota', model: 'RAV4', category: 'SUV', year: 2024, price: 35000, country: 'Japan' },
+      { brand: 'Volkswagen', model: 'Golf', category: 'Hatchback', year: 2022, price: 24000, country: 'Germany' },
+      { brand: 'Hyundai', model: 'Elantra', category: 'Sedan', year: 2023, price: 22000, country: 'South Korea' },
+      { brand: 'BMW', model: 'X5', category: 'SUV', year: 2024, price: 62000, country: 'Germany' },
+      { brand: 'Kia', model: 'Sorento', category: 'SUV', year: 2022, price: 38500, country: 'South Korea' },
+      { brand: 'Mazda', model: 'CX-30', category: 'SUV', year: 2023, price: 27000, country: 'Japan' },
+      { brand: 'Volkswagen', model: 'Tiguan', category: 'SUV', year: 2024, price: 33000, country: 'Germany' },
+      { brand: 'Toyota', model: 'Camry', category: 'Sedan', year: 2024, price: 29500, country: 'Japan' },
+      { brand: 'Hyundai', model: 'Santa Fe', category: 'SUV', year: 2022, price: 31500, country: 'South Korea' },
+      { brand: 'Kia', model: 'K5', category: 'Sedan', year: 2024, price: 27500, country: 'South Korea' }
+    ];
+
+    const grid = new Grid({
+      renderTo: 'container',
+      defaults: {
+        sortable: true,
+        filter: true,
+        draggable: true
+      },
+      rowGroupBar: true,
+      rowGroupType: 'column',
+      rowGroupColumn: {
+        width: 180
+      },
+      sideBar: [{
+        position: 'left',
+        panels: ['columns', 'groups'],
+        defaultPanel: 'columns',
+        width: 230
+      }, {
+        position: 'right',
+        panels: ['filters', 'sorters'],
+        width: 260
+      }],
+      columns: [{
+        type: 'order',
+        sortable: false,
+        filter: false,
+        draggable: false
+      }, {
+        index: 'brand',
+        type: 'string',
+        width: 125
+      }, {
+        index: 'model',
+        type: 'string',
+        width: 130
+      }, {
+        index: 'category',
+        type: 'string',
+        width: 115
+      }, {
+        index: 'year',
+        type: 'number',
+        width: 85
+      }, {
+        index: 'price',
+        type: 'currency',
+        agFn: 'sum',
+        width: 125
+      }, {
+        index: 'country',
+        type: 'string',
+        width: 140
+      }],
+      data
+    });
+  </script>
+</body>
+</html>

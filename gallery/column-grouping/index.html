@@ -79,11 +79,11 @@
       {
         title: 'Sales Team', headerAlign: 'center',
         children: [
-          { index: 'region', width: 140 },
-          { index: 'office', width: 120 },
-          { index: 'manager', width: 160 },
-          { index: 'channel', width: 100 },
-          { index: 'category', width: 135 }
+          { index: 'region', filter: { list: true, defaultFilter: 'list' }, width: 140 },
+          { index: 'office', filter: { list: true, defaultFilter: 'list' }, width: 120 },
+          { index: 'manager', filter: { list: true, defaultFilter: 'list' }, width: 160 },
+          { index: 'channel', filter: { list: true, defaultFilter: 'list' }, width: 100 },
+          { index: 'category', filter: { list: true, defaultFilter: 'list' }, width: 135 }
         ]
       },
       {
@@ -92,17 +92,17 @@
           {
             title: 'Q1', headerAlign: 'center',
             children: [
-              { index: 'jan', title: 'Jan', type: 'currency', width: 104 },
-              { index: 'feb', title: 'Feb', type: 'currency', width: 104 },
-              { index: 'mar', title: 'Mar', type: 'currency', width: 104 }
+              { index: 'jan', filter: true, title: 'Jan', type: 'currency', width: 104 },
+              { index: 'feb', filter: true, title: 'Feb', type: 'currency', width: 104 },
+              { index: 'mar', filter: true, title: 'Mar', type: 'currency', width: 104 }
             ]
           },
           {
             title: 'Q2', headerAlign: 'center',
             children: [
-              { index: 'apr', title: 'Apr', type: 'currency', width: 104 },
-              { index: 'may', title: 'May', type: 'currency', width: 104 },
-              { index: 'jun', title: 'Jun', type: 'currency', width: 104 }
+              { index: 'apr', filter: true, title: 'Apr', type: 'currency', width: 104 },
+              { index: 'may', filter: true, title: 'May', type: 'currency', width: 104 },
+              { index: 'jun', filter: true, title: 'Jun', type: 'currency', width: 104 }
             ]
           }
         ]
@@ -110,9 +110,9 @@
       {
         title: 'H1 Performance', headerAlign: 'center',
         children: [
-          { index: 'sales', title: 'Total Sales', type: 'currency', width: 125, cellCls: 'summary-cell' },
-          { index: 'target', title: 'Target', type: 'currency', width: 112 },
-          { index: 'variance', title: 'Variance', type: 'currency', width: 114,
+          { index: 'sales', filter: true, title: 'Total Sales', type: 'currency', width: 125, cellCls: 'summary-cell' },
+          { index: 'target', filter: true, title: 'Target', type: 'currency', width: 112 },
+          { index: 'variance', filter: true, title: 'Variance', type: 'currency', width: 114,
             cellClsRules: {
               'profit-positive': ({ value }) => value > 0,
               'profit-negative': ({ value }) => value < 0
@@ -122,18 +122,6 @@
       }
     ];
 
-    function setListFilters(columns) {
-      columns.forEach(column => {
-        if (column.children) {
-          setListFilters(column.children);
-        } else if (column.type !== 'order') {
-          column.filter = { list: true, defaultFilter: 'list' };
-        }
-      });
-    }
-
-    setListFilters(columns);
-
     document.addEventListener('DOMContentLoaded', () => {
       window.grid = new Grid({
         renderTo: '#container',
@@ -142,7 +130,7 @@
         filterBar: true,
         columnLines: true,
         defaults: {
-          type: 'string', sortable: true, resizable: true, draggable: true,
+          type: 'string', sortable: true, resizable: true, draggable: true, minListWidth: 220,
           minDecimal: 0, maxDecimal: 0
         },
         columns

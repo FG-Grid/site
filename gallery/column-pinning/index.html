@@ -121,31 +121,25 @@
 
     const columns = [
       { type: 'order', width: 52, pinned: 'left' },
-      { index: 'orderId', title: 'Order ID', width: 110, pinned: 'left' },
-      { index: 'customer', title: 'Customer', width: 175, pinned: 'left' },
-      { index: 'product', width: 180 },
-      { index: 'category', width: 120 },
-      { index: 'units', type: 'number', width: 85 },
-      { index: 'unitPrice', title: 'Unit Price', type: 'currency', width: 112 },
-      { index: 'origin', title: 'Ship From', width: 130 },
-      { index: 'destination', title: 'Ship To', width: 135 },
-      { index: 'carrier', width: 125 },
-      { index: 'orderDate', title: 'Order Date', width: 115 },
-      { index: 'deliveryDate', title: 'Delivery Date', width: 120 },
-      { index: 'freight', type: 'currency', width: 105 },
-      { index: 'status', width: 115, pinned: 'right', render({ value }) {
+      { index: 'orderId', filter: true, title: 'Order ID', width: 110, pinned: 'left' },
+      { index: 'customer', filter: { list: true, defaultFilter: 'list' }, title: 'Customer', width: 175, pinned: 'left' },
+      { index: 'product', filter: { list: true, defaultFilter: 'list' }, width: 180 },
+      { index: 'category', filter: { list: true, defaultFilter: 'list' }, width: 120 },
+      { index: 'units', filter: true, type: 'number', width: 85 },
+      { index: 'unitPrice', filter: { list: true, defaultFilter: 'list' }, title: 'Unit Price', type: 'currency', width: 112 },
+      { index: 'origin', filter: { list: true, defaultFilter: 'list' }, title: 'Ship From', width: 130 },
+      { index: 'destination', filter: { list: true, defaultFilter: 'list' }, title: 'Ship To', width: 135 },
+      { index: 'carrier', filter: { list: true, defaultFilter: 'list' }, width: 125 },
+      { index: 'orderDate', filter: true, title: 'Order Date', width: 115 },
+      { index: 'deliveryDate', filter: true, title: 'Delivery Date', width: 120 },
+      { index: 'freight', filter: true, type: 'currency', width: 105 },
+      { index: 'status', filter: { list: true, defaultFilter: 'list' }, width: 115, pinned: 'right', render({ value }) {
           return '<span class="status status-' + statusClasses[value] + '">' + value + '</span>';
         }
       },
-      { index: 'total', title: 'Total', type: 'currency', width: 125, pinned: 'right',
+      { index: 'total', filter: true, title: 'Total', type: 'currency', width: 125, pinned: 'right',
         cellCls: 'summary-cell' }
     ];
-
-    columns.forEach(column => {
-      if (column.type !== 'order') {
-        column.filter = { list: true, defaultFilter: 'list' };
-      }
-    });
 
     let grid;
     function pinSelected(side) {
@@ -171,7 +165,7 @@
         rowHeight: 32,
         filterBar: true,
         columnLines: true,
-        defaults: { type: 'string', sortable: true, resizable: true, draggable: true },
+        defaults: { type: 'string', sortable: true, resizable: true, draggable: true, minListWidth: 220 },
         columns
       });
       document.getElementById('pin-column').addEventListener('change', updatePinButtons);

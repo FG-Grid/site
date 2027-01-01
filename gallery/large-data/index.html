@@ -583,7 +583,7 @@ const generateData = (amount, seed = 0x9322a14b) => {
       background-color: transparent;
     }
 
-	.flag-cell, .group-country-container {
+  .flag-cell, .group-country-container {
       display: flex;
       align-items: center;
       gap: 5px;
@@ -613,63 +613,63 @@ const generateData = (amount, seed = 0x9322a14b) => {
       background-color: rgba(220, 107, 103, 0.2);
     }
 
-	.img-container {
-	   border: 1px solid #bdc3c7;
-	   border-radius: 2px 0px;
-	   border-bottom: 0px;
-	   padding-top: 4px;
-	}
+  .img-container {
+     border: 1px solid #bdc3c7;
+     border-radius: 2px 0px;
+     border-bottom: 0px;
+     padding-top: 4px;
+  }
 
-	.cars-dealer-title {
-	  display: flex;
-	  overflow: hidden;
-	  color: #39485d;
-	  border-radius: 4px;
-	  padding: 7px;
-	  width: fit-content;
-	  gap: 5px;
-	  margin-bottom: 4px;
-	  padding-left: 8px;
-	  background-color: rgb(245, 247, 247);
-	  border: 1px solid rgb(189, 195, 199);
-	}
+  .cars-dealer-title {
+    display: flex;
+    overflow: hidden;
+    color: #39485d;
+    border-radius: 4px;
+    padding: 7px;
+    width: fit-content;
+    gap: 5px;
+    margin-bottom: 4px;
+    padding-left: 8px;
+    background-color: rgb(245, 247, 247);
+    border: 1px solid rgb(189, 195, 199);
+  }
 
-	.cars-dealer-title button {
-	  transition: background .3s, color .3s;
-	  cursor: pointer;
-	  appearance: none;
-	  display: inline-block;
-	  white-space: nowrap;
-	  font-size: 14px;
-	  font-weight: 500;
-	  border-radius: 6px;
-	  border: none;
-	  color: #344054;
-	  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-	  background: rgb(249, 250, 251);
-	  color: rgba(0, 0, 0, 0.54);
-	  padding: 4px 10px;
-	  outline: none;
-	}
+  .cars-dealer-title button {
+    transition: background .3s, color .3s;
+    cursor: pointer;
+    appearance: none;
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 6px;
+    border: none;
+    color: #344054;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    background: rgb(249, 250, 251);
+    color: rgba(0, 0, 0, 0.54);
+    padding: 4px 10px;
+    outline: none;
+  }
 
-	.cars-dealer-title button:hover {
-	  background: #7c7c7c23;
-	  color: #25252599;
-	}
+  .cars-dealer-title button:hover {
+    background: #7c7c7c23;
+    color: #25252599;
+  }
 
-	.cars-dealer-title button.active {
-	  background: #fff;
-	  color: rgba(0, 0, 0, 0.7);
-	  font-weight: 500;
-	  box-shadow: 0 1px 3px #0000001a;
-	}
+  .cars-dealer-title button.active {
+    background: #fff;
+    color: rgba(0, 0, 0, 0.7);
+    font-weight: 500;
+    box-shadow: 0 1px 3px #0000001a;
+  }
 
-	#progress-generate {
-	  min-width: 39px;
-	  opacity: 0;
-	  align-items: center;
-	  justify-content: center;
-	}
+  #progress-generate {
+    min-width: 39px;
+    opacity: 0;
+    align-items: center;
+    justify-content: center;
+  }
     #progress-generate {
       opacity: 1;
       box-sizing: border-box;
@@ -707,7 +707,7 @@ const generateData = (amount, seed = 0x9322a14b) => {
       "USA": "us"
     };
 
-	  let grid;
+    let grid;
 
     function createGrid(store) {
       grid = new Grid({
@@ -717,7 +717,7 @@ const generateData = (amount, seed = 0x9322a14b) => {
         rowGroupBar: true,
         defaults: {
           sortable: true,
-		      editable: true,
+         editable: true,
           minListWidth: 190
         },
         filterBar: true,
@@ -878,10 +878,6 @@ const generateData = (amount, seed = 0x9322a14b) => {
           'FG-Grid 2.2.1 with BigDataStore could not be loaded. Check the library files.';
         return;
       }
-      if (amount >= 50000000 && !confirm(
-        'Load ' + fmt.format(amount) + ' rows? The source buffers require approximately ' + (amount * 12 / 1e9).toFixed(2) + ' GB. Sorting and filtering can require several additional GB. Continue?'
-      )) return;
-
       busy = true;
       const buttons = document.querySelectorAll('.cars-dealer-title button');
       const elProgress = document.getElementById('progress-generate');
@@ -931,12 +927,6 @@ const generateData = (amount, seed = 0x9322a14b) => {
         buttons.forEach(button => button.disabled = false);
       }
     };
-    
-    function goToEdge(last) {
-      if (!grid || busy) return;
-      const total = grid.store.getDisplayedDataTotal();
-      if (total) grid.scrollToRow(last ? total - 1 : 0);
-    }
   </script>
 </head>
 <body>
@@ -967,10 +957,6 @@ const generateData = (amount, seed = 0x9322a14b) => {
         <button id="btn-200000000" title="200,000,000 rows" aria-label="200,000,000 rows" onclick="generateNewDate(200000000)">200M</button>
         <button id="btn-250000000" title="250,000,000 rows" aria-label="250,000,000 rows" onclick="generateNewDate(250000000)">250M</button>
         <button id="btn-300000000" title="300,000,000 rows" aria-label="300,000,000 rows" onclick="generateNewDate(300000000)">300M</button>
-      </div>
-      <div class="cars-dealer-title">
-        <button onclick="goToEdge(false)">First Row</button>
-        <button onclick="goToEdge(true)">Last Row</button>
       </div>
       <div class="cars-dealer-title" id="progress-generate" role="status">Loading...</div>
     </div>

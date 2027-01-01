@@ -85,7 +85,16 @@
       },
       rowGroupType: 'column',
       rowGroupColumn: {
-        width: 180
+        width: 180,
+        render(params){
+          const {
+            item
+          } = params;
+
+          if(!item.$isGroupRow){
+            return `${item.brand} ${item.model}`
+          }
+        }
       },
       tbar: ['columns', 'filters', 'groups', 'sorters'],
       columns: [{

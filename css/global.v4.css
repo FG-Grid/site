@@ -174,6 +174,98 @@ ct.share .btn icon {
     max-width:260px;
 }
 
+/*
+ *  SimpleBar.js - v1.1.6
+ */
+.sbar, [data-sbar-dir] {
+    position: relative;
+    overflow: hidden;
+    -webkit-overflow-scrolling: touch; /* Trigger native scrolling for mobile, if not supported, plugin is used. */
+}
+
+.sbar .sbar-scroll-content,
+[data-sbar-dir] .sbar-scroll-content {
+    overflow-y: scroll;
+    overflow-x: auto;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    -ms-overflow-style: none; /* hide browser scrollbar on IE10+ */
+}
+
+/* hide browser scrollbar on Webkit (Safari & Chrome) */
+.sbar-scroll-content::-webkit-scrollbar {
+    display: none;
+}
+
+[data-sbar-dir="horizontal"] .sbar-scroll-content,
+.sbar.horizontal .sbar-scroll-content {
+    overflow-x: scroll;
+    overflow-y: auto;
+}
+
+.sbar-track {
+    z-index: 99;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 11px;
+}
+
+.sbar-track .sbar-scrollbar {
+    position: absolute;
+    right: 2px;
+    -webkit-border-radius: 7px;
+    -moz-border-radius: 7px;
+    border-radius: 7px;
+    min-height: 10px;
+    width: 7px;
+    opacity: 0;
+    -webkit-transition: opacity 0.2s linear;
+    -moz-transition: opacity 0.2s linear;
+    -o-transition: opacity 0.2s linear;
+    -ms-transition: opacity 0.2s linear;
+    transition: opacity 0.2s linear;
+    background: #6c6e71;
+    -webkit-background-clip: padding-box;
+    -moz-background-clip: padding;
+}
+
+.sbar-track:hover .sbar-scrollbar {
+    /* When hovered, remove all transitions from drag handle */
+    opacity: 0.7;
+    -webkit-transition: opacity 0ms linear;
+    -moz-transition: opacity 0ms linear;
+    -o-transition: opacity 0ms linear;
+    -ms-transition: opacity 0ms linear;
+    transition: opacity 0ms linear;
+}
+
+.sbar-track .sbar-scrollbar.visible {
+    opacity: 0.7;
+}
+
+[data-sbar-dir="horizontal"] .sbar-track,
+.sbar.horizontal .sbar-track {
+    top: auto;
+    left: 0;
+    width: auto;
+    height: 11px;
+}
+
+[data-sbar-dir="horizontal"] .sbar-track .sbar-scrollbar,
+.sbar.horizontal .sbar-track .sbar-scrollbar {
+    right: auto;
+    top: 2px;
+    height: 7px;
+    min-height: 0;
+    min-width: 10px;
+    width: auto;
+}
+
 #body .htop {
     background-image: url(/resources/img/crowd-scaled.jpg);
     background-color: #555;

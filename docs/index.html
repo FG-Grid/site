@@ -17,17 +17,23 @@
   <link rel="stylesheet" href="/css/nav.v3.css">
   <link rel="stylesheet" href="/css/slides.v2.css" charset="utf-8">
 
-  <link href="/docs/doc.css?_dc=2" rel="stylesheet">
+  <script src="/js/jquery.min.js"></script>
+
+  <link href="/docs/doc.css?_dc=1" rel="stylesheet">
 
   <!-- global styles -->
-  <link rel="stylesheet" href="/css/global.v4.css?_dc=2">
+  <link rel="stylesheet" href="/css/global.v4.css">
 
-  <link href="/css/guides.v3.css?_dc=2" rel="stylesheet" type="text/css">
+  <link href="/css/guides.v3.css" rel="stylesheet" type="text/css">
   <link href="/css/v2.css" rel="stylesheet" type="text/css">
 
   <script src="/fg-grid/dist/fg-grid.min.js?_dc=9"></script>
   <link href="/fg-grid/styles/fg-grid.css?_dc=9" rel="stylesheet">
 
+  <script>
+    document.write('<style>@media(min-width: 768px){slide[fullsize],ct[fullsize]{width:100%;height:'+(window.innerHeight-55)+'px;} #mc{min-height:'+(window.innerHeight-255)+'px;}}</style>');
+  </script>
+  <style>@media(min-width: 768px){slide[fullsize],ct[fullsize]{width:100%;height:744px;} #mc{min-height:544px;}}</style>
 </head>
 <body id="body">
 <main class="fluid">
@@ -60,7 +66,7 @@
   </nav>
 </hd>
 
-<bd id="mc"><side>
+<bd id="mc" style=""><side data-sbar-dir="vertical" style="height: 700px;"><div class="sbar-track" style="display: none;"><div class="sbar-scrollbar"></div></div><div class="sbar-scroll-content"><div class="sbar-content">
 <div class="doc-tabs" style="height: 25px;background-color: #eee !important">
   <div onclick="location.href='/docs/'" style="padding-top: 9px;padding-left: 39px;background-color: #1e8fc6 !important;color: rgba(255,255,255,.85);" class="tab-btn active" href="/support">Docs</div>
   <div style="padding-top: 9px;padding-left: 48px;" onclick="location.href='/api/'" class="tab-btn" href="/api">API</div>
@@ -106,7 +112,7 @@
   </li>
 
 </ul>
-</side>
+</div></div></side>
 <style>
 #body doc > hd {
   display:none;
@@ -136,7 +142,229 @@
 </bd>
 </main>
 
+<script src="/js/markup.js"></script>
+<script src="/js/guides.v4.js"></script>
+
+<script src="/js/v2.js"></script>
+<script src="/js/common.v2.js"></script>
+<script src="/js/global.v3.js"></script>
+
 <script src="/js/highlight.js"></script>
-<script src="/js/navigation.js"></script>
-<script src="/cookies-policy/gdpr.js?_dc=2"></script>
+<script>
+  hljs.initHighlightingOnLoad();
+</script>
+
+<script>
+  var isBot = /bot|googlebot|crawler|spider|robot|crawling/i.test(navigator.userAgent);
+
+  function slideUp(element, duration = 400) {
+    element.style.height = element.offsetHeight + 'px';
+    element.style.transition = `height ${duration}ms ease`;
+    element.offsetHeight; // принудительная перерисовка
+    element.style.overflow = 'hidden';
+    element.style.height = 0;
+
+    setTimeout(() => {
+      element.style.display = 'none';
+      element.style.removeProperty('height');
+      element.style.removeProperty('transition');
+      element.style.removeProperty('overflow');
+    }, duration);
+  }
+
+  function slideDown(element, duration = 400) {
+    element.style.removeProperty('display');
+    let display = window.getComputedStyle(element).display;
+    if (display === 'none') display = 'block';
+    element.style.display = display;
+
+    const height = element.scrollHeight;
+    element.style.height = 0;
+    element.style.overflow = 'hidden';
+    element.style.transition = `height ${duration}ms ease`;
+
+    requestAnimationFrame(() => {
+      element.style.height = height + 'px';
+    });
+
+    setTimeout(() => {
+      element.style.removeProperty('height');
+      element.style.removeProperty('transition');
+      element.style.removeProperty('overflow');
+    }, duration);
+  }
+
+  function domReady(fn) {
+    if (typeof fn === 'function') {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', fn);
+      } else {
+        fn();
+      }
+    }
+  }
+
+  domReady(function() {
+     const el = document.querySelector("[href='" + location.pathname + "']");
+
+     if (el) {
+       document.title = el.innerHTML + ' | Docs';
+       el.classList.add('active-item');
+
+       const closestLi = el.closest('li.doc-items');
+       if (closestLi) {
+         const sublist = closestLi.querySelector('ul');
+
+         document.querySelectorAll('.active ul').forEach(ul => slideUp(ul));
+         document.querySelectorAll('.active').forEach(el => el.classList.remove('active'));
+
+         closestLi.classList.add('active');
+         sublist.style.display = 'block';
+       }
+     }
+
+
+    document.addEventListener('click', function (e) {
+      const trigger = e.target.closest('.doc-item, .doc-item-btn');
+      if (!trigger) return;
+
+      e.preventDefault();
+
+      const parent = trigger.parentElement;
+      const sublist = parent.querySelector('ul');
+
+      if (parent.classList.contains('active')) {
+        parent.classList.remove('active');
+        if (sublist) slideUp(sublist);
+      } else {
+        document.querySelectorAll('.active ul').forEach(ul => slideUp(ul));
+        document.querySelectorAll('.active').forEach(el => el.classList.remove('active'));
+
+        parent.classList.add('active');
+        if (sublist) slideDown(sublist);
+      }
+    });
+
+    document.querySelectorAll('.doc-sub-items a').forEach(link => {
+      link.addEventListener('click', function (e) {
+        if (isBot === false) {
+          e.preventDefault();
+        }
+        const dataTarget = this.getAttribute('href');
+        const el = this;
+
+        document.querySelectorAll('.active-item').forEach(item => {
+          item.classList.remove('active-item');
+        });
+
+        el.classList.add('active-item');
+
+        const path = dataTarget.replace(/\/docs/g, '');
+        const url = '/docs/pages' + (path || 'main') + '.html';
+
+        fetch(url).then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.text();
+        })
+          .then(html => {
+            document.querySelector('#doc bd').innerHTML = html;
+
+            const title = el.innerHTML + ' | Docs';
+
+            history.pushState({}, title, dataTarget);
+            document.title = title;
+            mc.scrollTop = 0;
+
+            hljs.initHighlighting.called = false;
+            hljs.initHighlighting();
+            addCopyButton();
+          })
+          .catch(error => {
+            console.error('Error during loading page:', error);
+          });
+      });
+    });
+  });
+
+window.addEventListener('popstate', onUpdateDocInfo);
+domReady(onUpdateDocInfo);
+
+function onUpdateDocInfo() {
+  let dataTarget = location.pathname;
+  let el = document.querySelector("[href='" + location.pathname + "']");
+  let path = dataTarget.replace(/\/docs/g, '');
+
+  let elText;
+  if (el && el.innerHTML) {
+    elText = el.innerHTML + ' | Docs';
+  } else {
+    elText = 'FG-Grid Docs';
+    path = '/main';
+  }
+
+  const url = '/docs/pages' + (path || '/main' ) + '.html';
+  fetch(url)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.querySelector('#doc bd').innerHTML = html;
+      mc.scrollTop = 0;
+
+      document.title = elText;
+
+      hljs.initHighlighting.called = false;
+      hljs.initHighlighting();
+      addCopyButton();
+    })
+    .catch(error => {
+      console.error('Error during loading page:', error);
+    });
+}
+
+function addCopyButton(){
+  document.querySelectorAll('pre code').forEach(codeBlock => {
+    // Create a copy button
+    const copyButton = document.createElement('button');
+    copyButton.innerHTML = 'Copy';
+
+    // Style the button to appear inside the code block
+    Object.assign(copyButton.style, {
+      position: 'absolute',
+      top: '2px',
+      right: '6px',
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      color: '#888',
+      padding: '4px 0px',
+      cursor: 'pointer',
+      border: 'none',
+      fontSize: '12px',
+      fontWeight: 600
+    });
+
+    // Ensure the code block's parent is positioned properly for absolute positioning
+    codeBlock.parentElement.style.position = 'relative';
+    codeBlock.parentElement.appendChild(copyButton);
+
+    // Copy logic
+    copyButton.addEventListener('click', () => {
+      const codeText = codeBlock.textContent;
+      navigator.clipboard.writeText(codeText).then(() => {
+        copyButton.textContent = 'Copied!';
+        setTimeout(() => copyButton.innerHTML = 'Copy', 3000);
+      }).catch(err => {
+        console.error('Error copying text:', err);
+      });
+    });
+  });
+}
+addCopyButton();
+</script>
+
+<script src="/cookies-policy/gdpr.js"></script>
 </body></html>

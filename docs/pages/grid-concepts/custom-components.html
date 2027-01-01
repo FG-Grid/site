@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </code></pre>
 
-<div id="container-custom-components" data-grid-demo style="width: 1100px;height: 700px;"></div>
+<div id="container-custom-components" style="width: 1100px;height: 700px;"></div>
 <style>
   .delete-cell {
     display: flex;
@@ -222,36 +222,36 @@ document.addEventListener('DOMContentLoaded', () => {
     background-color: rgba(111, 178, 112, 0.2);
   }
 </style>
-<script data-grid-demo>
-(function () {
-  const data = [
-    {"brand":"Toyota","model":"Camry","price":25000,"color":"Blue","country":"Japan","year":2019,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Honda","model":"Civic","price":22000,"color":"Silver","country":"Japan","year":2020,"fuelType":"Hybrid","electric":true,"transmission":"Manual"},
-    {"brand":"BMW","model":"3 Series","price":40000,"color":"Black","country":"Germany","year":2021,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Mercedes-Benz","model":"E-Class","price":55000,"color":"White","country":"Germany","year":2022,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Ford","model":"Mustang","price":45000,"color":"Yellow","country":"USA","year":2021,"fuelType":"Petrol","electric":false,"transmission":"Manual"},
-    {"brand":"Toyota","model":"Corolla","price":22000,"color":"White","country":"Japan","year":2022,"fuelType":"Hybrid","electric":true,"transmission":"Automatic"},
-    {"brand":"Honda","model":"Accord","price":28000,"color":"Silver","country":"Japan","year":2021,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Volkswagen","model":"Golf","price":25000,"color":"Black","country":"Germany","year":2022,"fuelType":"Petrol","electric":false,"transmission":"Manual"},
-    {"brand":"Mercedes-Benz","model":"C-Class","price":40000,"color":"Blue","country":"Germany","year":2021,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Ford","model":"Focus","price":20000,"color":"Red","country":"USA","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Manual"},
-    {"brand":"Chevrolet","model":"Camaro","price":50000,"color":"Yellow","country":"USA","year":2022,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Nissan","model":"Sentra","price":18000,"color":"Gray","country":"Japan","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"BMW","model":"5 Series","price":55000,"color":"Black","country":"Germany","year":2022,"fuelType":"Diesel","electric":false,"transmission":"Automatic"},
-    {"brand":"Audi","model":"A4","price":45000,"color":"Silver","country":"Germany","year":2022,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Hyundai","model":"Elantra","price":20000,"color":"Red","country":"South Korea","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Lexus","model":"RX","price":60000,"color":"Black","country":"Japan","year":2021,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Volvo","model":"XC60","price":50000,"color":"Silver","country":"Sweden","year":2022,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Kia","model":"Sorento","price":35000,"color":"Blue","country":"South Korea","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Jaguar","model":"XF","price":60000,"color":"Gray","country":"UK","year":2022,"fuelType":"Diesel","electric":false,"transmission":"Automatic"},
-    {"brand":"Subaru","model":"Outback","price":30000,"color":"Green","country":"Japan","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Jeep","model":"Grand Cherokee","price":45000,"color":"White","country":"USA","year":2022,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Mazda","model":"CX-5","price":35000,"color":"Red","country":"Japan","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Land Rover","model":"Range Rover Evoque","price":55000,"color":"Blue","country":"UK","year":2022,"fuelType":"Diesel","electric":false,"transmission":"Automatic"},
-    {"brand":"Chevrolet","model":"Equinox","price":30000,"color":"Silver","country":"USA","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
-    {"brand":"Audi","model":"Q5","price":50000,"color":"Black","country":"Germany","year":2022,"fuelType":"Diesel","electric":false,"transmission":"Automatic"}
-  ];
+<script>
+var data = [
+  {"brand":"Toyota","model":"Camry","price":25000,"color":"Blue","country":"Japan","year":2019,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Honda","model":"Civic","price":22000,"color":"Silver","country":"Japan","year":2020,"fuelType":"Hybrid","electric":true,"transmission":"Manual"},
+  {"brand":"BMW","model":"3 Series","price":40000,"color":"Black","country":"Germany","year":2021,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Mercedes-Benz","model":"E-Class","price":55000,"color":"White","country":"Germany","year":2022,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Ford","model":"Mustang","price":45000,"color":"Yellow","country":"USA","year":2021,"fuelType":"Petrol","electric":false,"transmission":"Manual"},
+  {"brand":"Toyota","model":"Corolla","price":22000,"color":"White","country":"Japan","year":2022,"fuelType":"Hybrid","electric":true,"transmission":"Automatic"},
+  {"brand":"Honda","model":"Accord","price":28000,"color":"Silver","country":"Japan","year":2021,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Volkswagen","model":"Golf","price":25000,"color":"Black","country":"Germany","year":2022,"fuelType":"Petrol","electric":false,"transmission":"Manual"},
+  {"brand":"Mercedes-Benz","model":"C-Class","price":40000,"color":"Blue","country":"Germany","year":2021,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Ford","model":"Focus","price":20000,"color":"Red","country":"USA","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Manual"},
+  {"brand":"Chevrolet","model":"Camaro","price":50000,"color":"Yellow","country":"USA","year":2022,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Nissan","model":"Sentra","price":18000,"color":"Gray","country":"Japan","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"BMW","model":"5 Series","price":55000,"color":"Black","country":"Germany","year":2022,"fuelType":"Diesel","electric":false,"transmission":"Automatic"},
+  {"brand":"Audi","model":"A4","price":45000,"color":"Silver","country":"Germany","year":2022,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Hyundai","model":"Elantra","price":20000,"color":"Red","country":"South Korea","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Lexus","model":"RX","price":60000,"color":"Black","country":"Japan","year":2021,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Volvo","model":"XC60","price":50000,"color":"Silver","country":"Sweden","year":2022,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Kia","model":"Sorento","price":35000,"color":"Blue","country":"South Korea","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Jaguar","model":"XF","price":60000,"color":"Gray","country":"UK","year":2022,"fuelType":"Diesel","electric":false,"transmission":"Automatic"},
+  {"brand":"Subaru","model":"Outback","price":30000,"color":"Green","country":"Japan","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Jeep","model":"Grand Cherokee","price":45000,"color":"White","country":"USA","year":2022,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Mazda","model":"CX-5","price":35000,"color":"Red","country":"Japan","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Land Rover","model":"Range Rover Evoque","price":55000,"color":"Blue","country":"UK","year":2022,"fuelType":"Diesel","electric":false,"transmission":"Automatic"},
+  {"brand":"Chevrolet","model":"Equinox","price":30000,"color":"Silver","country":"USA","year":2023,"fuelType":"Petrol","electric":false,"transmission":"Automatic"},
+  {"brand":"Audi","model":"Q5","price":50000,"color":"Black","country":"Germany","year":2022,"fuelType":"Diesel","electric":false,"transmission":"Automatic"}
+]
 
+$(function(){
   const grid = new Grid({
     renderTo: 'container-custom-components',
     data: data,
@@ -404,6 +404,5 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }]
   });
-  document.getElementById("container-custom-components").fgDemoGrid = grid;
-})();
+});
 </script>

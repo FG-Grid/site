@@ -14,9 +14,9 @@ body div#fg-eu-cookie-confirmation.fg-cookie-notification-position-bottom {
   z-index: 100000000 !important;
   opacity: 0;
   -webkit-transition: opacity 1s linear;
-  -moz-transition: opacity color 1s linear;
-  -o-transition: opacity color 1s linear;
-  transition: opacity color 1s linear;
+  -moz-transition: opacity 1s linear;
+  -o-transition: opacity 1s linear;
+  transition: opacity 1s linear;
 }
 
 @media (min-width:768px) {
@@ -37,9 +37,9 @@ body div#fg-eu-cookie-confirmation div#fg-eu-cookie-confirmation-inner {
   padding: 0 !important;
   opacity: 0;
   -webkit-transition: opacity 1s linear;
-  -moz-transition: opacity color 1s linear;
-  -o-transition: opacity color 1s linear;
-  transition: opacity color 1s linear;
+  -moz-transition: opacity 1s linear;
+  -o-transition: opacity 1s linear;
+  transition: opacity 1s linear;
 }
 
 body div#fg-eu-cookie-confirmation div#fg-eu-cookie-confirmation-inner p {

@@ -315,3 +315,26 @@ slide[class*="mask-custom"] item[m=custom] h3
 .hb item.box bd {
     padding: 15px 20px;
 }
+
+/* Home uses one fixed header instead of a separate scroll clone. */
+@media (min-width: 768px) {
+    .home-page.scroll-track main > hd {
+        position: fixed;
+        background-color: transparent;
+        transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
+    }
+
+    .home-page.scroll-track.scrolled main > hd {
+        background-color: #1e8fc6;
+    }
+
+    .home-page #mc {
+        min-height: calc(100vh - 255px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page.scroll-track main > hd {
+        transition: none;
+    }
+}

@@ -338,3 +338,13 @@ slide[class*="mask-custom"] item[m=custom] h3
         transition: none;
     }
 }
+
+@media (min-width: 768px) {
+  .home-page.scrolled main > hd > nav > brand rect {
+    fill: #A2CFE8;
+  }
+
+  .home-page.scrolled main > hd > nav > brand span:last-child {
+    color: #A2CFE8 !important;
+  }
+}

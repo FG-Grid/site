@@ -35,3 +35,36 @@ function updateGridTitle(){
 </code>
 </pre>
 </p>
+
+<h3>Grid tools and state</h3>
+<ul>
+  <li><a href="/api/methods/pincolumn">pinColumn()</a> — Pins a column by ID or index. The default side is left. Passing null unpins it. An unknown column or invalid side throws an error.</li>
+  <li><a href="/api/methods/unpincolumn">unpinColumn()</a> — Returns a pinned column to the scrollable center region.</li>
+  <li><a href="/api/methods/opensidebar">openSideBar()</a> — Opens a configured tool in a dock. The default panel is columns. When position is omitted, the first matching dock is selected, preferring a dock already displaying that tool.</li>
+  <li><a href="/api/methods/closesidebar">closeSideBar()</a> — Closes the dock at the supplied position. With no position, closes all docked panels.</li>
+  <li><a href="/api/methods/togglesidebar">toggleSideBar()</a> — Toggles a configured tool in the selected or first matching dock. Default panel is columns.</li>
+  <li><a href="/api/methods/getopensidebarpanel">getOpenSideBarPanel()</a> — Returns the active panel name for the specified dock, or null if closed. Without a position, returns the first open dock panel or null.</li>
+  <li><a href="/api/methods/getopensidebarpanels">getOpenSideBarPanels()</a> — Returns an object mapping configured dock positions to their active panel names or null.</li>
+  <li><a href="/api/methods/setsidebarwidth">setSideBarWidth()</a> — Changes dock width in pixels (190–480). Without a position applies to all configured docks; available grid space can constrain the rendered width.</li>
+  <li><a href="/api/methods/getbar">getBar()</a> — Returns the bar instance with the given ID, or undefined if not found.</li>
+  <li><a href="/api/methods/getbaritem">getBarItem()</a> — Returns a bar item by bar and item ID. With one argument, searches all bars for an item with that ID.</li>
+  <li><a href="/api/methods/showbar">showBar()</a> — Shows an existing toolbar by ID.</li>
+  <li><a href="/api/methods/hidebar">hideBar()</a> — Hides an existing toolbar by ID.</li>
+  <li><a href="/api/methods/opentoolpanel">openToolPanel()</a> — Opens a tool popup anchored to a configured toolbar item. Defaults to the tbar ID; does not open a docked sidebar.</li>
+  <li><a href="/api/methods/closetoolpanel">closeToolPanel()</a> — Closes a toolbar tool popup. With no bar ID, closes all toolbar popups.</li>
+  <li><a href="/api/methods/getopentoolpanel">getOpenToolPanel()</a> — Returns the current popup tool name or null. Defaults to tbar.</li>
+  <li><a href="/api/methods/getrowgroups">getRowGroups()</a> — Returns a copy of the current grouping column indices in hierarchy order.</li>
+  <li><a href="/api/methods/setrowgroups">setRowGroups()</a> — Replaces the grouping hierarchy. Returns true on success and false when the request is invalid or grouping cannot be changed (for example during dragging or when no eligible columns remain). Pass an empty array to clear grouping.</li>
+  <li><a href="/api/methods/getsorters">getSorters()</a> — Returns the current sorters in priority order, using live column objects.</li>
+  <li><a href="/api/methods/setsorters">setSorters()</a> — Replaces all sorters, in the supplied order. Use column objects or column indices. Returns false if busy, invalid, or duplicate columns; true on success. An empty array clears sorting.</li>
+  <li><a href="/api/methods/getfilterconditions">getFilterConditions()</a> — Returns all filter conditions or the conditions for the specified column object or index. Each condition contains id, column, value and sign.</li>
+  <li><a href="/api/methods/addfiltercondition">addFilterCondition()</a> — Adds an independent condition, retaining the existing conditions. Returns its generated ID on acceptance or null if invalid. Default sign is =.</li>
+  <li><a href="/api/methods/setfiltercondition">setFilterCondition()</a> — Creates or updates a condition using its stable ID. An existing ID cannot be reassigned to another column. Invalid columns, signs and regex patterns return false. A null, undefined, empty string or empty array removes the condition, except for valueless operators.</li>
+  <li><a href="/api/methods/removefiltercondition">removeFilterCondition()</a> — Removes only the condition with the given ID. Returns false if the ID does not exist.</li>
+  <li><a href="/api/methods/showloading">showLoading()</a> — Shows the loading overlay. Omit text to use the localized default.</li>
+  <li><a href="/api/methods/hideloading">hideLoading()</a> — Hides the loading overlay if it exists.</li>
+</ul>
+<ul>
+  <li><a href="/api/methods/destroy">destroy()</a></li>
+  <li><a href="/api/methods/multisort">multiSort()</a></li>
+</ul>

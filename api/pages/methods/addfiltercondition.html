@@ -1,0 +1,9 @@
+<h3>addFilterCondition<sup>(column: Column | string, value: mixed, sign?: string): string | null</sup></h3>
+
+<p>Adds an independent condition, retaining the existing conditions. Returns its generated ID on acceptance or null if invalid. Default sign is =.</p>
+<p><b>See also:</b> <a href="/api/methods/setfiltercondition">setFilterCondition()</a>, <a href="/api/methods/removefiltercondition">removeFilterCondition()</a>, <a href="/docs/grid-concepts/filtering">Filtering</a>.</p>
+<h4>Example</h4>
+<pre><code class="js">
+const minId = grid.addFilterCondition('price', 20000, '&gt;');
+const maxId = grid.addFilterCondition('price', 50000, '&lt;');
+</code></pre>

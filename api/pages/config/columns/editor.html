@@ -1,0 +1,23 @@
+<h3>editor</h3>
+<code class="type">Object</code>
+
+<p>Configures the column editor. A combo editor accepts items with value and text. Set editable to true to allow editing.</p>
+<p><b>See also:</b> <a href="/docs/grid-concepts/editing">Editing</a>.</p>
+<h4>Example</h4>
+<pre><code class="js">
+{
+  index: 'status',
+  editable: true,
+  editor: {
+    type: 'combo',
+    items: [
+      { value: 'active', text: 'Active' },
+      { value: 'closed', text: 'Closed' }
+    ]
+  }
+}
+</code></pre>
+<h4>Default</h4>
+<pre><code class="js">
+undefined
+</code></pre>

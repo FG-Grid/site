@@ -1,0 +1,9 @@
+<h3>getBarItem<sup>(barId: string, itemId?: string): BarItem | undefined</sup></h3>
+
+<p>Returns a bar item by bar and item ID. With one argument, searches all bars for an item with that ID.</p>
+<p><b>See also:</b> <a href="/api/baritem">BarItem</a>.</p>
+<h4>Example</h4>
+<pre><code class="js">
+grid.getBarItem('tbar', 'reset')?.disable();
+const item = grid.getBarItem('reset');
+</code></pre>

@@ -1,20 +1,18 @@
-<h3>setData<sup>(data: Array)</sup></h3>
-<p>
-  Rough but easy way to set new data to grid.<br>
-  It requires to rerender <code class="js">grid.update()</code> grid after setting new data to view changes.
-</p>
+<h3>setData<sup>(data: Array): void</sup></h3>
 
-<p><b>Example</b><p>
+<p>Replaces all data rows and rerenders the grid. A separate update call is not required.</p>
+
+<p><b>Example: Replace data</b></p>
 <pre><code class="js">
 grid.setData([
-  {...},
-  {...},
-  ...
+  { brand: 'Toyota', model: 'Camry', price: 25000 },
+  { brand: 'Honda', model: 'Civic', price: 30000 }
 ]);
-grid.update();
 </code></pre>
 
-<h4>See also</h4>
-<p>
- Method <a href="/api/methods/cleardata">clearData</a><br>
-</p>
+<p><b>Example: Clear data</b></p>
+<pre><code class="js">
+grid.setData([]);
+</code></pre>
+
+<p>Data is cloned by default. See <a href="/api/config/clonedata">cloneData</a> for data ownership and copying behavior.</p>

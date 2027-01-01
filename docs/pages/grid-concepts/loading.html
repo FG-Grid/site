@@ -1,0 +1,18 @@
+<h2>Loading</h2>
+<p>Use loading to display an initial overlay while the grid data is being prepared.</p>
+<pre><code class="js">
+loading: true
+</code></pre>
+<h3>Show and hide loading</h3>
+<pre><code class="js">
+grid.showLoading('Loading data...');
+try {
+  const response = await fetch('/api/vehicles');
+  if (!response.ok) throw new Error('Request failed');
+  grid.setData(await response.json());
+} finally {
+  grid.hideLoading();
+}
+</code></pre>
+<p>Use the example inside an async function. The loading overlay does not fetch data itself.</p>
+<p><b>See also:</b> <a href="/api/config/loading">loading</a>, <a href="/api/methods/showloading">showLoading()</a>, <a href="/api/methods/hideloading">hideLoading()</a>.</p>

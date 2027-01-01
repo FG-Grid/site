@@ -1,28 +1,10 @@
-<h3>clearFilter<sup>(column: object, operator: '<'|'>'|'<='|'>='|'='|'!='): void</sup></h3>
+<h3>clearFilter<sup>(column?: Column | string, sign?: string): void</sup></h3>
 
-<p>
-  Clear filter from grid<br>
-</p>
-
-<h3>Filter operators</h3>
-<p>
-  There are several operators that possible to use in filter field.<br>
-  They are: <code>&lt;,&gt;,&lt;=,&gt;=,=,!=</code>
-</p>
-
-<p><b>Example: Clear all filters</b><p>
+<p>Clears all filters when called without arguments, all conditions for the specified column, or conditions with the specified sign on that column.</p>
+<p><b>See also:</b> <a href="/api/methods/removefiltercondition">removeFilterCondition()</a>.</p>
+<h4>Example</h4>
 <pre><code class="js">
+grid.clearFilter('price', '&gt;');
+grid.clearFilter('brand');
 grid.clearFilter();
-</code></pre>
-
-<p><b>Example: Clear all filters for column</b><p>
-<pre><code class="js">
-const columnPrice = grid.getColumn('price');
-grid.clearFilter(columnPrice);
-</code></pre>
-
-<p><b>Example: Clear operator filter for column</b><p>
-<pre><code class="js">
-const columnPrice = grid.getColumn('price');
-grid.clearFilter(columnPrice, '>');
 </code></pre>

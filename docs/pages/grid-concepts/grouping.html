@@ -190,3 +190,14 @@ rowGroupExpanded: (groupName) => {
   return false;
 }
 </code></pre>
+
+<h3>Dynamic row grouping</h3>
+<p>Replace the grouping hierarchy by passing column indices to setRowGroups. The Groups tool manages the same hierarchy. Columns with rowGroupable: false are not eligible for this API.</p>
+<pre><code class="js">
+grid.setRowGroups(['brand', 'year']);
+const groups = grid.getRowGroups();
+
+grid.setRowGroups(['year', 'brand']);
+grid.setRowGroups([]);
+</code></pre>
+<p><b>See also:</b> <a href="/api/methods/getrowgroups">getRowGroups()</a>, <a href="/api/methods/setrowgroups">setRowGroups()</a>, <a href="/api/config/rowgroupcolumn">rowGroupColumn</a>.</p>

@@ -1,0 +1,12 @@
+<h3>setRowGroups<sup>(indices: string[]): boolean</sup></h3>
+
+<p>Replaces the grouping hierarchy. Returns true on success and false when the request is invalid or grouping cannot be changed (for example during dragging or when no eligible columns remain). Pass an empty array to clear grouping.</p>
+<p><b>See also:</b> <a href="/api/methods/getrowgroups">getRowGroups()</a>.</p>
+<h4>Example</h4>
+<pre><code class="js">
+grid.setRowGroups(['brand', 'year']);
+const groups = grid.getRowGroups();
+
+grid.setRowGroups(['year', 'brand']);
+grid.setRowGroups([]);
+</code></pre>

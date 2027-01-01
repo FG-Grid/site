@@ -1,7 +1,7 @@
 <h3>children</h3>
 <code class="type">Object[]</code>
 
-<p>Grid provides one level of column group.</p>
+<p>Column groups can contain child columns and additional column groups at arbitrary depth.</p>
 
 <p><b>Example</b><p>
 <pre><code class="js">
@@ -50,3 +50,30 @@ const columns = [{
 <pre><code class="js">
 undefined
 </code></pre>
+
+<h3>Nested column headers</h3>
+<p>A group definition contains a title and a children array. A child object can itself contain children. The leaf definitions are the actual data columns.</p>
+<pre><code class="js">
+columns: [{
+  title: 'Vehicle',
+  children: [{
+    index: 'brand',
+    title: 'Brand'
+  }, {
+    title: 'Specifications',
+    children: [{
+      index: 'model',
+      title: 'Model'
+    }, {
+      index: 'year',
+      title: 'Year',
+      type: 'number'
+    }]
+  }]
+}, {
+  index: 'price',
+  type: 'currency'
+}]
+</code></pre>
+<p>The grid calculates header height from the maximum nesting depth. Use the same recursive configuration with setColumns. Group titles and data column IDs are separate; pin leaf columns, not group definitions.</p>
+<p><b>See also:</b> <a href="/gallery/column-grouping/">Live example</a>, <a href="/api/methods/setcolumns">setColumns()</a>.</p>

@@ -36,3 +36,14 @@ columns: [{
   It is possible to select cells and <code class="js">COPY</code> or <code class="js">PASTE</code> data.<br>
   Use <code>CTRL + C</code> and <code>CTRL + V</code> to copy or paste data.
 </p>
+
+<h3>Row checkbox selection</h3>
+<pre><code class="js">
+columns: [{
+  index: 'brand',
+  checkboxSelection: true,
+  headerCheckboxSelection: true
+}, { index: 'model' }]
+</code></pre>
+<p>Use getSelection to read selected row objects. The toolbar selectionCount item displays the selection count. The activeRow option is independent from checkbox selection.</p>
+<p><b>See also:</b> <a href="/api/config/columns/checkboxselection">checkboxSelection</a>, <a href="/api/config/columns/headercheckboxselection">headerCheckboxSelection</a>, <a href="/api/methods/getselection">getSelection()</a>.</p>

@@ -1,0 +1,14 @@
+<h3>setSorters<sup>(sorters: { column: Column | string, dir: &#x27;ASC&#x27; | &#x27;DESC&#x27; }[]): boolean</sup></h3>
+
+<p>Replaces all sorters, in the supplied order. Use column objects or column indices. Returns false if busy, invalid, or duplicate columns; true on success. An empty array clears sorting.</p>
+<p><b>See also:</b> <a href="/api/methods/getsorters">getSorters()</a>.</p>
+<h4>Example</h4>
+<pre><code class="js">
+grid.setSorters([
+  { column: 'brand', dir: 'ASC' },
+  { column: 'price', dir: 'DESC' }
+]);
+
+const sorters = grid.getSorters();
+grid.setSorters([]);
+</code></pre>

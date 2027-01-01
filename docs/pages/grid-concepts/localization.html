@@ -2,7 +2,7 @@
 
 <p>
   Grid supports localization.<br>
-  To enable it, provide localized strings for all displayed text.
+  Provide only the strings you want to override. Unspecified keys retain their English defaults, including keys within sign.
 </p>
 
 <h4>Default lang words</h4>
@@ -13,6 +13,64 @@ const lang = {
   groupBarDragEmpty: 'Drag columns here to generate row groups',
   search: 'Search...',
   reset: 'Reset',
+  selectAll: 'Select All',
+  loading: 'Loading...',
+  columns: 'Columns',
+  filters: 'Filters',
+  groups: 'Groups',
+  sorters: 'Sorters',
+  gridTools: 'Grid tools',
+  toolPanels: 'Tool panels',
+  resizeToolPanel: 'Resize tool panel',
+  closePanel: 'Close panel',
+  findColumn: 'Find a column',
+  noMatchingColumns: 'No matching columns',
+  visibleColumns: '{visible} of {total} visible',
+  showAll: 'Show all',
+  showMatches: 'Show matches',
+  grouped: 'Grouped',
+  groupBy: 'Group by',
+  addGroup: 'Add group',
+  addAnotherGroup: 'Add another group',
+  chooseGroupColumn: 'Choose a column to group rows.',
+  expandAll: 'Expand all',
+  collapseAll: 'Collapse all',
+  groupingUnavailable: 'Grouping cannot be changed while the grid is busy or if no data columns remain visible.',
+  filterBy: 'Filter by',
+  addFilter: 'Add filter',
+  filterPlaceholder: 'Filter...',
+  filterValueFor: 'Filter value for {column}',
+  invalidRegularExpression: 'Invalid regular expression',
+  filterConditions: '{count} filters',
+  editFilterConditions: 'Edit {count} filters in Filters panel',
+  sortBy: 'Sort by',
+  addSort: 'Add sort',
+  ascending: 'Ascending',
+  descending: 'Descending',
+  sortColumn: 'Sort {column} {direction}',
+  clearAll: 'Clear all',
+  moveUp: 'Move up',
+  moveDown: 'Move down',
+  moveSortUp: 'Move sort up',
+  moveSortDown: 'Move sort down',
+  removeSort: 'Remove sort',
+  moveGroupUp: 'Move group up',
+  moveGroupDown: 'Move group down',
+  removeGroup: 'Remove group',
+  remove: 'Remove {column}',
+  hiddenColumnsCount: '{panel}, {count} hidden',
+  groupLevelsCount: '{panel}, {count} levels',
+  activeToolsCount: '{panel}, {count} active',
+  find: 'Find...',
+  findInVisibleRows: 'Find in visible rows',
+  next: 'Next',
+  findNext: 'Find next matching row',
+  noMatches: 'No matches',
+  rowNumber: 'Row {number}',
+  rowCount: '{count} rows',
+  selectionCount: '{count} selected',
+  button: 'Button',
+  toggle: 'Toggle',
   sign: {
     clear: 'Clear',
     list: 'List',
@@ -35,7 +93,8 @@ const lang = {
 };
 </code></pre>
 
-<h4>Custom lang: German</h4>
+<p>Keep placeholders such as {count}, {column}, {panel}, {direction}, {number}, {visible}, and {total} in translated strings.</p>
+<h4>Custom lang: German (partial)</h4>
 
 <pre><code class="js">
 const lang = {
@@ -69,7 +128,7 @@ new Grid({
   ...
 </code></pre>
 
-<h4>Custom lang: Spanish</h4>
+<h4>Custom lang: Spanish (partial)</h4>
 
 <pre><code class="js">
 const lang = {

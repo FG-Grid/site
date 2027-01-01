@@ -1,0 +1,8 @@
+<h3>setFilterCondition<sup>(id: string, column: Column | string, value: mixed, sign?: string): boolean</sup></h3>
+
+<p>Creates or updates a condition using its stable ID. An existing ID cannot be reassigned to another column. Invalid columns, signs and regex patterns return false. A null, undefined, empty string or empty array removes the condition, except for valueless operators.</p>
+<h4>Example</h4>
+<pre><code class="js">
+const id = grid.addFilterCondition('price', 20000, '&gt;');
+if (id !== null) grid.setFilterCondition(id, 'price', 30000, '&gt;');
+</code></pre>

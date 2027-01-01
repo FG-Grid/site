@@ -146,3 +146,16 @@ grid.sort(columnModel, 'ASC', true);
 
   </bd>
 </api>
+
+<h3>Sorting state</h3>
+<p>Use setSorters to replace the entire ordered sorter list, getSorters to read it, and an empty array to remove every sorter. The Sorters tool uses the same sorting state.</p>
+<pre><code class="js">
+grid.setSorters([
+  { column: 'brand', dir: 'ASC' },
+  { column: 'price', dir: 'DESC' }
+]);
+
+const sorters = grid.getSorters();
+grid.setSorters([]);
+</code></pre>
+<p><b>See also:</b> <a href="/api/methods/setsorters">setSorters()</a>, <a href="/api/methods/getsorters">getSorters()</a>, <a href="/docs/grid-concepts/side-bar">Side Bar</a>.</p>

@@ -895,3 +895,16 @@ width: 100,
 </code></pre>
   </example>
 </api>
+
+<h3>Additional column configuration</h3>
+<ul>
+  <li><a href="/api/config/columns/pinned">pinned</a> — Pins a column to the left or right edge while the central columns scroll horizontally. Use null or omit the option for an unpinned column.</li>
+  <li><a href="/api/config/columns/sidebar">sideBar</a> — Set false to exclude this column from the Columns panel and other tool-panel column pickers.</li>
+  <li><a href="/api/config/columns/rowgroupable">rowGroupable</a> — Set false to exclude the column from the Groups tool and from programmatic setRowGroups requests.</li>
+  <li><a href="/api/config/columns/dataindex">dataIndex</a> — Builds a value-to-row-ID index for this data field. The store can use it for certain single-column sorts; it consumes additional memory. It is not the column index property and is not a general full-text index.</li>
+  <li><a href="/api/config/columns/checkboxselection">checkboxSelection</a> — Renders a row-selection checkbox in the column.</li>
+  <li><a href="/api/config/columns/headercheckboxselection">headerCheckboxSelection</a> — Adds the select-all checkbox to the header of a column that also has checkboxSelection enabled.</li>
+  <li><a href="/api/config/columns/editor">editor</a> — Configures the column editor. A combo editor accepts items with value and text. Set editable to true to allow editing.</li>
+  <li><a href="/api/config/columns/mindecimal">minDecimal</a> — Minimum fraction digits used by the built-in currency formatter.</li>
+  <li><a href="/api/config/columns/maxdecimal">maxDecimal</a> — Maximum fraction digits used by the built-in currency formatter. If omitted, the formatter uses minDecimal or zero.</li>
+</ul>

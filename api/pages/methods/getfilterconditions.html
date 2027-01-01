@@ -1,0 +1,8 @@
+<h3>getFilterConditions<sup>(column?: Column | string): FilterCondition[]</sup></h3>
+
+<p>Returns all filter conditions or the conditions for the specified column object or index. Each condition contains id, column, value and sign.</p>
+<h4>Example</h4>
+<pre><code class="js">
+const filters = grid.getFilterConditions('price');
+console.log(filters.map(({id, value, sign}) =&gt; ({id, value, sign})));
+</code></pre>

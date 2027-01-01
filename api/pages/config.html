@@ -556,3 +556,45 @@ width: 400,
 </code></pre>
 </example>
 </api>
+
+<h3>Additional configuration</h3>
+<api>
+  <name><h4><a href="/api/config/activerow">activeRow</a></h4><sup>Boolean</sup></name>
+  <bd><p>Highlights the active row. This is separate from row checkbox selection and cell selection.</p>
+</bd>
+</api>
+<api>
+  <name><h4><a href="/api/config/bars">bars</a></h4><sup>Array</sup></name>
+  <bd><p>Creates additional horizontal toolbars. Each bar must have a unique ID and an items array. Only the top position is supported.</p>
+</bd>
+</api>
+<api>
+  <name><h4><a href="/api/config/clonedata">cloneData</a></h4><sup>Boolean</sup></name>
+  <bd><p>By default, the grid clones the supplied data using structuredClone when created and when setData is called. Set false to avoid that copy. The store can then modify the original row objects (including internal IDs and editing values); do not use immutable inputs or assume ownership isolation.</p>
+</bd>
+</api>
+<api>
+  <name><h4><a href="/api/config/loading">loading</a></h4><sup>Boolean | String</sup></name>
+  <bd><p>Shows the loading overlay at grid creation when truthy. Use showLoading(text) to set a custom message explicitly or lang.loading to localize the default.</p>
+</bd>
+</api>
+<api>
+  <name><h4><a href="/api/config/rowgroupbar">rowGroupBar</a></h4><sup>Boolean</sup></name>
+  <bd><p>Displays the native row grouping bar for dragging grouping columns and managing levels. A toolbar rowGroupBar item can host the same native bar.</p>
+</bd>
+</api>
+<api>
+  <name><h4><a href="/api/config/rowgroupcolumn">rowGroupColumn</a></h4><sup>Object</sup></name>
+  <bd><p>Overrides the generated group column when rowGroupType is column. Configure its title, width and other column properties. The generated group column represents grouped rows.</p>
+</bd>
+</api>
+<api>
+  <name><h4><a href="/api/config/sidebar">sideBar</a></h4><sup>Boolean | Object | Object[]</sup></name>
+  <bd><p>Enables docked grid tools. Use true for the default right-side dock, an object to configure one dock, or an array to create independent left and right docks. Omit or set false to disable.</p>
+</bd>
+</api>
+<api>
+  <name><h4><a href="/api/config/tbar">tbar</a></h4><sup>Array | Object</sup></name>
+  <bd><p>Adds a top toolbar. Pass an item array or a bar configuration object containing items. The default bar ID is tbar.</p>
+</bd>
+</api>

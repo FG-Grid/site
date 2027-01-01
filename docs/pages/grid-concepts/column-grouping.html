@@ -1,7 +1,7 @@
 <h2>Column Grouping</h2>
 
 <p>
-  Grid supports light column grouping with one level.<br>
+  Grid supports nested column groups at arbitrary depth.<br>
   To enable it, it requires to use option <code class="js">children</code> in columns.
 </p>
 
@@ -52,3 +52,30 @@ new Grid({
   height: 700
 });
 </code></pre>
+
+<h3>Nested column headers</h3>
+<p>A group definition contains a title and a children array. A child object can itself contain children. The leaf definitions are the actual data columns.</p>
+<pre><code class="js">
+columns: [{
+  title: 'Vehicle',
+  children: [{
+    index: 'brand',
+    title: 'Brand'
+  }, {
+    title: 'Specifications',
+    children: [{
+      index: 'model',
+      title: 'Model'
+    }, {
+      index: 'year',
+      title: 'Year',
+      type: 'number'
+    }]
+  }]
+}, {
+  index: 'price',
+  type: 'currency'
+}]
+</code></pre>
+<p>The grid calculates header height from the maximum nesting depth. Use the same recursive configuration with setColumns. Group titles and data column IDs are separate; pin leaf columns, not group definitions.</p>
+<p><b>See also:</b> <a href="/gallery/column-grouping/">Live example</a>, <a href="/api/methods/setcolumns">setColumns()</a>.</p>

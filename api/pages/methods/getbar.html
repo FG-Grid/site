@@ -1,0 +1,9 @@
+<h3>getBar<sup>(id: string): Bar | undefined</sup></h3>
+
+<p>Returns the bar instance with the given ID, or undefined if not found.</p>
+<p><b>See also:</b> <a href="/api/bar">Bar</a>.</p>
+<h4>Example</h4>
+<pre><code class="js">
+const bar = grid.getBar('tbar');
+bar?.add({ id: 'refresh', text: 'Refresh', handler: () =&gt; console.log('Refresh') });
+</code></pre>

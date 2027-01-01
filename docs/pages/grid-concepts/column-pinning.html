@@ -1,0 +1,19 @@
+<h2>Column Pinning</h2>
+<p>Pinned columns remain visible at either edge of the grid while the center scrolls horizontally.</p>
+<h3>Configuration</h3>
+<pre><code class="js">
+columns: [
+  { index: 'brand', pinned: 'left', width: 140 },
+  { index: 'model', width: 180 },
+  { index: 'year', width: 120 },
+  { index: 'price', pinned: 'right', width: 130 }
+]
+</code></pre>
+<p>Set pinned on leaf column definitions. The left, center and right areas are kept in column order. Drag columns between areas to change the pin state, subject to the grid layout.</p>
+<h3>Programmatic pinning</h3>
+<pre><code class="js">
+grid.pinColumn('brand', 'left');
+grid.pinColumn('price', 'right');
+grid.unpinColumn('brand');
+</code></pre>
+<p><b>See also:</b> <a href="/api/config/columns/pinned">pinned</a>, <a href="/api/methods/pincolumn">pinColumn()</a>, <a href="/gallery/column-pinning/">Live example</a>.</p>

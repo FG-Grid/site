@@ -1,0 +1,33 @@
+<h3>bars</h3>
+<code class="type">Array</code>
+
+<p>Creates additional horizontal toolbars. Each bar must have a unique ID and an items array. Only the top position is supported.</p>
+<table class="api-table" style="width:100%;border-collapse:collapse;margin:12px 0 20px">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Property</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Type</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Description</th></tr></thead>
+<tbody>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">id</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">String</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Unique bar ID; tbar defaults to tbar.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">position</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">String</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">top only.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">items</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Array</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Item strings or configurations.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">label</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">String</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Accessible toolbar label.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">height</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Number</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Optional height in pixels.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">panelWidth</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Number</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Preferred width of anchored tool panels.</td></tr>
+</tbody></table>
+<p><b>See also:</b> <a href="/api/config/tbar">tbar</a>, <a href="/api/bar">Bar</a>, <a href="/api/baritem">BarItem</a>.</p>
+<h4>Example</h4>
+<pre><code class="js">
+bars: [{
+  id: 'actions',
+  position: 'top',
+  height: 36,
+  items: [{
+    id: 'reset',
+    type: 'button',
+    text: 'Reset filters',
+    handler: ({grid}) =&gt; grid.clearFilter()
+  }, 'side', 'rowCount']
+}]
+</code></pre>
+<h4>Default</h4>
+<pre><code class="js">
+undefined
+</code></pre>

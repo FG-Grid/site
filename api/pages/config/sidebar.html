@@ -1,0 +1,30 @@
+<h3>sideBar</h3>
+<code class="type">Boolean | Object | Object[]</code>
+
+<p>Enables docked grid tools. Use true for the default right-side dock, an object to configure one dock, or an array to create independent left and right docks. Omit or set false to disable.</p>
+<table class="api-table" style="width:100%;border-collapse:collapse;margin:12px 0 20px">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Property</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Type</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Description</th></tr></thead>
+<tbody>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">panels</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Array</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Available tools: columns, filters, groups, sorters. Defaults to all four.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">defaultPanel</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">String</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Panel to open initially; omitted means closed.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">position</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">String</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">left or right; defaults to right.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">width</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Number</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Initial width in pixels; defaults to 260 and is limited to 190–480.</td></tr>
+</tbody></table>
+<p><b>See also:</b> <a href="/docs/grid-concepts/side-bar">Side Bar</a>, <a href="/api/methods/opensidebar">openSideBar()</a>.</p>
+<h4>Example</h4>
+<pre><code class="js">
+sideBar: [{
+  position: 'left',
+  panels: ['columns'],
+  defaultPanel: 'columns',
+  width: 240
+}, {
+  position: 'right',
+  panels: ['filters', 'groups', 'sorters'],
+  width: 280
+}]
+</code></pre>
+<h4>Default</h4>
+<pre><code class="js">
+undefined
+</code></pre>

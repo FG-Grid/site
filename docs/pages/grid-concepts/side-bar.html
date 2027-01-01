@@ -1,0 +1,46 @@
+<h2>Side Bar</h2>
+<p>Side Bar provides docked tools for column visibility, filtering, grouping and sorting. All tools operate on the same grid state as the headers and public methods.</p>
+<h3>Enable Side Bar</h3>
+<pre><code class="js">
+sideBar: true
+</code></pre>
+<h3>Custom left and right panels</h3>
+<pre><code class="js">
+sideBar: [{
+  position: 'left',
+  panels: ['columns'],
+  defaultPanel: 'columns',
+  width: 240
+}, {
+  position: 'right',
+  panels: ['filters', 'groups', 'sorters'],
+  width: 280
+}]
+</code></pre>
+<table class="api-table" style="width:100%;border-collapse:collapse;margin:12px 0 20px">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Property</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Type</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Description</th></tr></thead>
+<tbody>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">panels</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Array</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Available tools: columns, filters, groups, sorters. Defaults to all four.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">defaultPanel</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">String</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Panel to open initially; omitted means closed.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">position</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">String</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">left or right; defaults to right.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">width</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Number</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Initial width in pixels; defaults to 260 and is limited to 190–480.</td></tr>
+</tbody></table>
+<h3>Tool panels</h3>
+<table class="api-table" style="width:100%;border-collapse:collapse;margin:12px 0 20px">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Panel</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Description</th></tr></thead>
+<tbody>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Columns</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Find columns, toggle visibility and reorder eligible columns.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Filters</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Add, edit and remove independent conditions; supports multiple conditions per column.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Groups</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Add or remove grouping levels, reorder levels and expand or collapse groups.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Sorters</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Add or remove sorters, change direction and reorder sort priority.</td></tr>
+</tbody></table>
+<p>The column configuration sideBar: false excludes a field from tool pickers. Use rowGroupable: false to prevent grouping through the Groups tool. The Filters and Sorters tools offer eligible columns with filter or sortable enabled.</p>
+<h3>Programmatic control</h3>
+<pre><code class="js">
+grid.openSideBar('filters', 'right');
+grid.toggleSideBar('columns', 'left');
+grid.setSideBarWidth(300, 'right');
+const panels = grid.getOpenSideBarPanels();
+grid.closeSideBar('right');
+</code></pre>
+<p><b>See also:</b> <a href="/api/config/sidebar">sideBar</a>, <a href="/api/methods/opensidebar">openSideBar()</a>, <a href="/gallery/side-bar/">Live example</a>.</p>

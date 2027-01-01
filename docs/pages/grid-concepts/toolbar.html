@@ -1,0 +1,73 @@
+<h2>Toolbar</h2>
+<p>The toolbar adds horizontal controls to the grid. Built-in tool buttons open anchored panels without changing the width of the central grid.</p>
+<h3>Basic toolbar</h3>
+<pre><code class="js">
+tbar: [
+  'columns', 'filters', 'groups', 'sorters',
+  '|', 'search', 'side', 'rowCount', 'selectionCount'
+]
+</code></pre>
+<h3>Multiple bars</h3>
+<pre><code class="js">
+bars: [{
+  id: 'actions',
+  position: 'top',
+  height: 36,
+  items: [{
+    id: 'reset',
+    type: 'button',
+    text: 'Reset filters',
+    handler: ({grid}) =&gt; grid.clearFilter()
+  }, 'side', 'rowCount']
+}]
+</code></pre>
+<p>Only the top position is currently supported. Use sideBar for docked left or right panels. Item IDs and bar IDs allow programmatic lookup.</p>
+<h3>Built-in items</h3>
+<table class="api-table" style="width:100%;border-collapse:collapse;margin:12px 0 20px">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Type</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Description</th></tr></thead>
+<tbody>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">columns, filters, groups, sorters</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Anchored tools. Each tool can appear once per bar.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">button</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Custom action; handler receives the context.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">toggle</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Toggle button with pressed and onChange.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">text</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Static text.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">input</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Input field; value, placeholder, inputType and onChange.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">select</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Select control; options and onChange.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">search</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Find next matching row in the displayed data. Does not filter.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">rowCount</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Displayed / total row count (group rows count as displayed rows).</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">selectionCount</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Selected row count.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">rowGroupBar</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Hosts the native grouping bar in the first eligible item.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">separator or |</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Visual separator.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">spacer or side</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Flexible space.</td></tr>
+<tr><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">component</td><td style="vertical-align:top;padding:8px;border-bottom:1px solid #eee">Custom HTMLElement returned by render(context).</td></tr>
+</tbody></table>
+<h3>Custom button and input</h3>
+<pre><code class="js">
+tbar: [{
+  type: 'button',
+  id: 'clear',
+  text: 'Clear filters',
+  handler: ({grid}) =&gt; grid.clearFilter()
+}, {
+  type: 'input',
+  id: 'query',
+  placeholder: 'Filter brand',
+  onChange: ({grid, value}) =&gt; value
+    ? grid.filter('brand', value)
+    : grid.clearFilter('brand')
+}, 'side', 'rowCount']
+</code></pre>
+<h3>Native group bar</h3>
+<pre><code class="js">
+tbar: ['columns', '|', 'rowGroupBar', 'side', 'search']
+</code></pre>
+<p>The native rowGroupBar is mounted only once. The search item finds the next matching displayed row on Enter or Next; it skips collapsed group contents and hidden columns, does not filter data, and scans rows linearly.</p>
+<h3>Toolbar API</h3>
+<pre><code class="js">
+const bar = grid.getBar('tbar');
+grid.getBarItem('tbar', 'clear')?.disable();
+grid.hideBar('tbar');
+grid.showBar('tbar');
+grid.openToolPanel('filters', 'tbar');
+grid.closeToolPanel('tbar');
+</code></pre>
+<p><b>See also:</b> <a href="/api/config/tbar">tbar</a>, <a href="/api/config/bars">bars</a>, <a href="/api/bar">Bar</a>, <a href="/api/baritem">BarItem</a>, <a href="/gallery/tbar/">Live example</a>.</p>

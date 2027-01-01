@@ -20,11 +20,11 @@
   transition: background-color .25s ease-in-out, color .25s ease-in-out, border-color .25s ease-in-out;
 }
 
-li btn:before {
+li > btn:before {
   content: "\e75e";
 }
 
-li.active btn:before {
+li.active > btn:before {
   content: "\e75c";
 }
 
@@ -53,7 +53,7 @@ li.active btn:before {
   border-top: 1px solid #eaeaea;
 }
 
-.sbar-scroll-content .active-item {
+#mc side .active-item {
   background-color: #E1E7ED;
 }
 

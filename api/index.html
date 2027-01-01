@@ -20,24 +20,11 @@
   <link rel="stylesheet" href="/css/slides.v2.css">
 
   <!-- global styles -->
-  <link rel="stylesheet" href="/css/global.v4.css">
+  <link rel="stylesheet" href="/css/global.v4.css?_dc=2">
 
-  <link href="/css/guides.v3.css" rel="stylesheet" type="text/css">
+  <link href="/css/guides.v3.css?_dc=2" rel="stylesheet" type="text/css">
   <link href="/css/v2.css" rel="stylesheet" type="text/css">
 
-  <script>
-    document.write('<style>@media(min-width: 768px){slide[fullsize],ct[fullsize]{width:100%;height:' + (window.innerHeight - 55) + 'px;} #mc{min-height:' + (window.innerHeight - 255) + 'px;}}</style>');
-  </script>
-  <style>@media (min-width: 768px) {
-    slide[fullsize], ct[fullsize] {
-      width: 100%;
-      height: 744px;
-    }
-
-    #mc {
-      min-height: 544px;
-    }
-  }</style>
 </head>
 <body id="body" class="hide-chose">
 <main class="fluid">
@@ -193,11 +180,11 @@
       font-size: 15px;
     }
 
-    .sbar-content btn:before {
+    #mc side btn:before {
       content: "\e75e";
     }
 
-    btn.active:before {
+    #mc side btn.active:before {
       content: "\e75c";
     }
 
@@ -230,7 +217,7 @@
       border-top: 1px solid #eaeaea;
     }
 
-    .sbar-scroll-content .active-item {
+    #mc side .active-item {
       background-color: #E1E7ED;
     }
 
@@ -615,12 +602,7 @@
   </style>
 
   <bd id="mc" style="">
-    <side data-sbar-dir="vertical" style="height: 700px;">
-      <div class="sbar-track" style="display: none;">
-        <div class="sbar-scrollbar"></div>
-      </div>
-      <div class="sbar-scroll-content">
-        <div class="sbar-content">
+    <side>
           <div style="height: 25px;background-color: #eee !important">
             <div onclick="location.href='/docs/'" style="padding-top: 9px;padding-left: 39px;"
                  class="tab-btn active">Docs
@@ -937,8 +919,6 @@
             </li>
 
           </ul>
-        </div>
-      </div>
     </side>
     <style>
       #body doc > hd {
@@ -984,335 +964,11 @@
   </bd>
 </main>
 
-<script src="/js/jquery.min.js"></script>
-
 <link href="https://cdn.jsdelivr.net/npm/fg-grid/styles/fg-grid.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/fg-grid/dist/fg-grid.min.js"></script>
 
-<script src="/js/markup.js"></script>
-<script src="/js/guides.v4.js"></script>
-
-<script src="/js/v2.js"></script>
-<script src="/js/common.v2.js"></script>
-<script src="/js/global.v3.js"></script>
-
 <script src="/js/highlight.js"></script>
-<script>
-  hljs.initHighlightingOnLoad();
-</script>
-
-<script>
-  var isBot = /bot|googlebot|crawler|spider|robot|crawling/i.test(navigator.userAgent);
-
-  $(function () {
-    $('.doc-item, .doc-item-btn').on('click', function (e) {
-      let dataTarget;
-      const el = $(this);
-
-      if ($(this).hasClass('doc-item')) {
-        dataTarget = $(this).attr('href');
-
-        if ($(this).hasClass('active')) {
-          $(this).next().removeClass('active');
-        } else {
-          $(this).next().addClass('active');
-        }
-      } else {
-        dataTarget = $(this).prev().attr('href');
-      }
-
-      if (isBot === false) {
-        e.preventDefault();
-      }
-
-      if ($(this).parent().hasClass('active')) {
-        $(this).parent().removeClass('active');
-        $(this).next().removeClass('active');
-        $(this).parent().find('ul').slideUp('');
-
-        $(this).removeClass('active');
-      } else {
-        $('.active ul').slideUp('');
-        $('li.doc-items.active').removeClass('active');
-
-        $(this).addClass('active');
-
-        $(this).parent().addClass('active');
-        $(this).parent().find('ul').slideDown('');
-      }
-
-      if (dataTarget) {
-        const url = '/api/pages' + dataTarget.replace(/\/api/g, '') + '.html';
-        fetch(url)
-          .then(response => {
-            if (!response.ok) {
-              throw new Error('Network response was not ok');
-            }
-            return response.text();
-          })
-          .then(html => {
-            $('#doc bd').html(html);
-
-            if (el && el.length && el[0].innerHTML !== undefined) {
-              const title = el[0].innerHTML + ' | API';
-
-              history.pushState({}, title, dataTarget);
-              document.title = title;
-            }
-            mc.scrollTop = 0;
-
-            hljs.initHighlighting.called = false;
-            hljs.initHighlighting();
-            addCopyButton();
-          })
-          .catch(error => {
-            console.error('Error during loading page:', error);
-          });
-      }
-    });
-
-    $('.doc-sub-items li a').on('click', function (e) {
-      if (isBot === false) {
-        e.preventDefault();
-      }
-
-      var dataTarget = $(this).attr('href'),
-        el = this,
-        ul = $($(this).parent().find('ul')[0]),
-        containSub = $(this).next().length !== 0;
-
-      $('.active-item').removeClass('active-item');
-
-      $(el).addClass('active-item');
-
-      if (containSub) {
-        if ($(this).parent().hasClass('active')) {
-          $(this).next().removeClass('active');
-          $(this).parent().removeClass('active');
-
-          $($(this).parent().find('ul')[0]).slideUp('', function () {
-            if ($(this).parent().find('ul').css('display') === 'none') {
-              ul.css({
-                height: '0px',
-                overflow: 'hidden'
-              });
-            }
-          });
-        } else {
-          $(this).next().addClass('active');
-          $(this).parent('li').addClass('active');
-
-          ul.css({
-            display: 'none',
-            height: '',
-            overflow: ''
-          });
-
-          $($(this).parent().find('ul')[0]).slideDown();
-        }
-      }
-
-      const url = '/api/pages' + dataTarget.replace(/\/api/g, '') + '.html';
-
-      fetch(url)
-        .then(response => {
-          if (!response.ok) {
-            throw new Error('Network response was not ok');
-          }
-          return response.text();
-        })
-        .then(html => {
-          $('#doc bd').html(html);
-
-          var title = el.innerHTML + ' | API';
-
-          history.pushState({}, title, dataTarget);
-          document.title = title;
-          mc.scrollTop = 0;
-
-          hljs.initHighlighting.called = false;
-          hljs.initHighlighting();
-          addCopyButton();
-        })
-        .catch(error => {
-          console.error('Error during loading page:', error);
-        });
-    });
-
-    var el,
-      paths = location.pathname.split('/'),
-      _paths = [],
-      i = 0,
-      iL = paths.length;
-
-    for (; i < iL; i++) {
-      if (paths[i] !== '') {
-        _paths.push(paths[i]);
-      }
-    }
-
-    var url = '/api'
-
-    if (_paths.length > 1) {
-      var _i = 2;
-      var slideDownCallBack = function () {
-        if (_i === iL - 1) {
-          return;
-        }
-
-        url += '/' + _paths[_i];
-        el = $('[href=\'' + url + '\']');
-
-        _i++;
-        el.next().addClass('active');
-        el.parent('li').addClass('active');
-
-        var ul = el.next().next().children('ul');
-
-        ul.css({
-          display: 'none',
-          height: '',
-          overflow: ''
-        });
-
-        ul.slideDown(slideDownCallBack);
-      };
-
-      url += '/' + _paths[1];
-
-      el = $('[href=\'' + url + '\']');
-
-      el.parent().addClass('active');
-      el.next().addClass('active');
-
-      el.next().next().slideDown(slideDownCallBack);
-
-      var _el = $('[href=\'' + location.pathname + '\']');
-
-      if (_el.length) {
-        _el.addClass('active-item');
-      }
-    }
-
-    if (el && el.length && window.opened === undefined) {
-      document.title = el[0].innerHTML;
-      el.next().next().slideDown();
-    }
-  });
-
-  $('.doc-sub-items li btn').on('click', function (e) {
-    if (isBot === false) {
-      e.preventDefault();
-    }
-
-    var dataTarget = $(this).prev().attr('href'),
-      el = this,
-      ul = $($(this).parent().find('ul')[0]);
-
-    if ($(this).parent().hasClass('active')) {
-      $(this).removeClass('active');
-      $(this).parent().removeClass('active');
-
-      $($(this).parent().find('ul')[0]).slideUp('', function () {
-        if ($(this).parent().find('ul').css('display') === 'none') {
-          ul.css({
-            height: '0px',
-            overflow: 'hidden'
-          });
-        }
-      });
-    } else {
-      $(this).addClass('active');
-      $(this).parent('li').addClass('active');
-
-      ul.css({
-        display: 'none',
-        height: '',
-        overflow: ''
-      });
-
-      $($(this).parent().find('ul')[0]).slideDown();
-    }
-  });
-
-  $(window).on('popstate', onUpdateDocInfo);
-
-  $(document).ready(onUpdateDocInfo);
-
-  function onUpdateDocInfo() {
-    var dataTarget = location.pathname,
-      el = $('[href=\'' + location.pathname + '\']'),
-      path = dataTarget.replace(/\/api/g, '');
-
-    if (el[0] && el[0].innerHTML) {
-      elText = el[0].innerHTML + ' | API';
-    } else {
-      elText = 'FG-Grid API';
-      path = '/main';
-    }
-
-    const url = '/api/pages' + (path || '/main') + '.html';
-    fetch(url)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.text();
-      })
-      .then(html => {
-        $('#doc bd').html(html);
-        mc.scrollTop = 0;
-
-        document.title = elText;
-
-        hljs.initHighlighting.called = false;
-        hljs.initHighlighting();
-        addCopyButton();
-      })
-      .catch(error => {
-        console.error('Error during loading page:', error);
-      });
-  }
-
-  function addCopyButton(){
-    document.querySelectorAll('pre code').forEach(codeBlock => {
-      // Create a copy button
-      const copyButton = document.createElement('button');
-      copyButton.innerHTML = 'Copy';
-
-      // Style the button to appear inside the code block
-      Object.assign(copyButton.style, {
-        position: 'absolute',
-        top: '2px',
-        right: '6px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-        color: '#888',
-        padding: '4px 0px',
-        cursor: 'pointer',
-        border: 'none',
-        fontSize: '12px',
-        fontWeight: 600
-      });
-
-      // Ensure the code block's parent is positioned properly for absolute positioning
-      codeBlock.parentElement.style.position = 'relative';
-      codeBlock.parentElement.appendChild(copyButton);
-
-      // Copy logic
-      copyButton.addEventListener('click', () => {
-        const codeText = codeBlock.textContent;
-        navigator.clipboard.writeText(codeText).then(() => {
-          copyButton.textContent = 'Copied!';
-          setTimeout(() => copyButton.innerHTML = 'Copy', 3000);
-        }).catch(err => {
-          console.error('Error copying text:', err);
-        });
-      });
-    });
-  }
-  addCopyButton();
-</script>
-
+<script src="/js/navigation.js"></script>
 </body>
 </html>
 

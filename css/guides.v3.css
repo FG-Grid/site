@@ -619,8 +619,9 @@ doc pre:first-child {
         top: 55px;
         position: relative;
         margin-top:0;
-        height: 100%;
-        min-height: 100%;
+        height: calc(100vh - 55px);
+        height: calc(100dvh - 55px);
+        min-height: 0;
     }
 
     .framed main > bd > side {
@@ -632,7 +633,12 @@ doc pre:first-child {
         width: 240px;
         background: #fff;
 
-        overflow: hidden;
+        height: calc(100vh - 55px);
+        height: calc(100dvh - 55px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: #b6b9bd transparent;
     }
 
     .framed #doc {
@@ -656,10 +662,6 @@ doc pre:first-child {
     side {
         height: auto !important;
         position:static !important;
-    }
-    side .sbar-scroll-content {
-        position:static !important;
-        overflow:hidden !important;
     }
     main > bd {
         height: auto !important;

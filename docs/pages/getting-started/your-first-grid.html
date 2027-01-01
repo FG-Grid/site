@@ -67,27 +67,27 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </code></pre>
 
-<div id="container2" style="width: 500px;"></div>
-<script>
-var data = [
-  { brand: "Lexus", model: "RX 350", price: 60000, year: 2021 },
-  { brand: "Lexus", model: "NX 300", price: 50000, year: 2023 },
-  { brand: "Toyota", model: "Land Cruiser Prado", price: 70000, year: 2022 },
-  { brand: "Toyota", model: "RAV4", price: 35000, year: 2023 },
-  { brand: "Volkswagen", model: "Tiguan", price: 38000, year: 2021 },
-  { brand: "Volkswagen", model: "Touareg", price: 75000, year: 2023 },
-  { brand: "Volkswagen", model: "Teramont", price: 60000, year: 2023 },
-  { brand: "Mazda", model: "CX-9", price: 45000, year: 2023 },
-  { brand: "Honda", model: "Pilot", price: 45000, year: 2023 },
-  { brand: "Nissan", model: "Pathfinder", price: 48000, year: 2022 },
-  { brand: "Hyundai", model: "Palisade", price: 50000, year: 2023 },
-  { brand: "Kia", model: "Sorento", price: 40000, year: 2023 },
-  { brand: "Ford", model: "Edge", price: 42000, year: 2021 },
-  { brand: "Chevrolet", model: "Traverse", price: 45000, year: 2023 }
-];
+<div id="container2" data-grid-demo style="width: 500px;"></div>
+<script data-grid-demo>
+(function () {
+  const data = [
+    { brand: "Lexus", model: "RX 350", price: 60000, year: 2021 },
+    { brand: "Lexus", model: "NX 300", price: 50000, year: 2023 },
+    { brand: "Toyota", model: "Land Cruiser Prado", price: 70000, year: 2022 },
+    { brand: "Toyota", model: "RAV4", price: 35000, year: 2023 },
+    { brand: "Volkswagen", model: "Tiguan", price: 38000, year: 2021 },
+    { brand: "Volkswagen", model: "Touareg", price: 75000, year: 2023 },
+    { brand: "Volkswagen", model: "Teramont", price: 60000, year: 2023 },
+    { brand: "Mazda", model: "CX-9", price: 45000, year: 2023 },
+    { brand: "Honda", model: "Pilot", price: 45000, year: 2023 },
+    { brand: "Nissan", model: "Pathfinder", price: 48000, year: 2022 },
+    { brand: "Hyundai", model: "Palisade", price: 50000, year: 2023 },
+    { brand: "Kia", model: "Sorento", price: 40000, year: 2023 },
+    { brand: "Ford", model: "Edge", price: 42000, year: 2021 },
+    { brand: "Chevrolet", model: "Traverse", price: 45000, year: 2023 }
+  ];
 
-$(function(){
-  new Grid({
+  const grid = new Grid({
     renderTo: 'container2',
     data: data,
     defaults: {
@@ -113,7 +113,8 @@ $(function(){
       type: 'number'
     }]
   });
-});
+  document.getElementById("container2").fgDemoGrid = grid;
+})();
 </script>
 
 <h3>renderTo</h3>
